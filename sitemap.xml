@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://stockbridgeapp.com/</loc><lastmod>2026-10-09</lastmod></url>
-  <url><loc>https://stockbridgeapp.com/guides/</loc><lastmod>2026-10-09</lastmod></url>
+  <url><loc>https://stockbridgeapp.com/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://stockbridgeapp.com/guides/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://stockbridgeapp.com/guides/retail-wholesale-inventory-sync/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://stockbridgeapp.com/guides/expansion-store-inventory-sync/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://stockbridgeapp.com/guides/sync-inventory-between-shopify-stores/</loc><lastmod>2026-10-09</lastmod></url>
   <url><loc>https://stockbridgeapp.com/guides/sku-barcode-matching/</loc><lastmod>2026-10-09</lastmod></url>
   <url><loc>https://stockbridgeapp.com/guides/available-vs-on-hand/</loc><lastmod>2026-10-09</lastmod></url>
