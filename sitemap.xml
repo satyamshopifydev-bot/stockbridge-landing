@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://stockbridgeapp.com/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://stockbridgeapp.com/guides/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://stockbridgeapp.com/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://stockbridgeapp.com/guides/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://stockbridgeapp.com/guides/retail-wholesale-inventory-sync/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://stockbridgeapp.com/guides/expansion-store-inventory-sync/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://stockbridgeapp.com/guides/sync-inventory-between-shopify-stores/</loc><lastmod>2026-10-09</lastmod></url>
@@ -9,4 +9,16 @@
   <url><loc>https://stockbridgeapp.com/guides/available-vs-on-hand/</loc><lastmod>2026-10-09</lastmod></url>
   <url><loc>https://stockbridgeapp.com/privacy</loc><lastmod>2026-10-09</lastmod></url>
   <url><loc>https://stockbridgeapp.com/terms</loc><lastmod>2026-10-09</lastmod></url>
+  <url><loc>https://stockbridgeapp.com/pricing/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://stockbridgeapp.com/guides/best-apps-sync-inventory-shopify-stores/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://stockbridgeapp.com/compare/stockbridge-vs-syncio/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://stockbridgeapp.com/compare/stockbridge-vs-synkro/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://stockbridgeapp.com/compare/stockbridge-vs-multi-store-sync-power/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://stockbridgeapp.com/compare/stockbridge-vs-synclogic/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://stockbridgeapp.com/guides/inventory-not-syncing-between-shopify-stores/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://stockbridgeapp.com/guides/prevent-overselling-two-shopify-stores/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://stockbridgeapp.com/guides/sync-inventory-between-shopify-stores-free/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://stockbridgeapp.com/data-safety/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://stockbridgeapp.com/security/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://stockbridgeapp.com/changelog/</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>

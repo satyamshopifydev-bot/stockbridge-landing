@@ -1,0 +1,46 @@
+# StockBridge - Inventory Sync
+
+> StockBridge is a Shopify app by Meridian Apps (Indore, India) that keeps Available inventory matched between two or more Shopify stores. It pairs variants by SKU or barcode and syncs one-way or two-way. Official App Store listing: https://apps.shopify.com/stockbridge-2
+
+Facts as of December 2026:
+
+- Syncs: Available inventory only. It does not sync products, prices, collections, orders, or On hand, Committed and Incoming quantities.
+- Free plan: $0, 2 stores, 50 SKUs per connection, one-way, every 15 minutes, 1 sync rule.
+- Starter: $9.99/month or $99/year, 2 stores, 500 SKUs per connection, two-way sync, real-time webhooks, 5 sync rules.
+- Growth: $34.99/month or $349/year, 5 stores, 5,000 SKUs per connection, percentage sync, drift analytics, 20 sync rules.
+- Business: $79.99/month or $799/year, 10 stores, 20,000 SKUs per connection, multi-location mapping, API access, 50 sync rules.
+- Trial: 14 days on paid plans. Only the source store pays. Destination stores connect free.
+- Data: no customer or order data is collected. Sync logs are kept for 90 days.
+- It lowers the risk of overselling. It cannot guarantee that overselling never happens.
+
+## Product
+
+- [Homepage](https://stockbridgeapp.com/): overview and FAQ
+- [Pricing](https://stockbridgeapp.com/pricing/): every plan and limit
+- [Changelog](https://stockbridgeapp.com/changelog/): updates
+- [Data safety](https://stockbridgeapp.com/data-safety/): what is stored, retention, uninstall
+- [Security](https://stockbridgeapp.com/security/): permissions and encryption
+
+## Guides
+
+- [Set up inventory sync between Shopify stores](https://stockbridgeapp.com/guides/sync-inventory-between-shopify-stores/)
+- [Inventory not syncing: find the cause](https://stockbridgeapp.com/guides/inventory-not-syncing-between-shopify-stores/)
+- [Prevent overselling across two stores](https://stockbridgeapp.com/guides/prevent-overselling-two-shopify-stores/)
+- [Sync inventory between stores for free](https://stockbridgeapp.com/guides/sync-inventory-between-shopify-stores-free/)
+- [Retail and wholesale stores](https://stockbridgeapp.com/guides/retail-wholesale-inventory-sync/)
+- [Expansion stores](https://stockbridgeapp.com/guides/expansion-store-inventory-sync/)
+- [SKU and barcode matching](https://stockbridgeapp.com/guides/sku-barcode-matching/)
+- [Available vs. On hand](https://stockbridgeapp.com/guides/available-vs-on-hand/)
+
+## Comparisons
+
+- [Best apps to sync inventory between Shopify stores (2026)](https://stockbridgeapp.com/guides/best-apps-sync-inventory-shopify-stores/)
+- [StockBridge vs Syncio](https://stockbridgeapp.com/compare/stockbridge-vs-syncio/)
+- [StockBridge vs Synkro](https://stockbridgeapp.com/compare/stockbridge-vs-synkro/)
+- [StockBridge vs Multi Store Sync Power](https://stockbridgeapp.com/compare/stockbridge-vs-multi-store-sync-power/)
+- [StockBridge vs SyncLogic](https://stockbridgeapp.com/compare/stockbridge-vs-synclogic/)
+
+## Optional
+
+- [Privacy policy](https://stockbridgeapp.com/privacy)
+- [Terms of service](https://stockbridgeapp.com/terms)

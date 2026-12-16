@@ -59,3 +59,15 @@ Wrangler 4.149.0's deployment dry-run passed. All 29 local Cloudflare HTTP check
 5. Monitor real search queries, indexing, click-through rates, and field Core Web Vitals after publication. Local Lighthouse scores do not establish live performance or search ranking. Improve guides using actual merchant questions rather than generating keyword-only pages.
 
 Useful references: [Google's SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), [software-app structured data](https://developers.google.com/search/docs/appearance/structured-data/software-app), and [Shopify inventory states](https://help.shopify.com/en/manual/inventory-and-locations/fundamentals/inventory-states).
+
+## Comparison, pricing and trust pages
+
+`compare/`, `guides/best-apps-sync-inventory-shopify-stores/` and the free-options guide quote other apps' public App Store listings. Each shows the date checked. Recheck every listing at least quarterly, then change the facts and the date together. Never add a claim that is not on a public listing.
+
+`pricing/`, the homepage, `llms.txt` and the JSON-LD offers repeat the same plan facts. Update them together. `data-safety/` and `security/` must match `privacy.html` and the app's real scopes and retention jobs.
+
+App Store links carry `utm_source=stockbridgeapp.com`, `utm_medium=website`, `utm_campaign=<page>` and `utm_content=nav|body|footer`. JSON-LD URLs stay untagged.
+
+## Checks
+
+`node scripts/validate-site.mjs` checks links, anchors, canonicals, sitemap, `llms.txt`, UTM tags, `.assetsignore` and JSON-LD, and rejects Review or AggregateRating schema. GitHub Actions runs it with Lighthouse CI on pull requests and on pushes to `main`. Cloudflare deploys separately, so a failed check does not stop a deploy unless `main` is protected.

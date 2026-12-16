@@ -14,3 +14,14 @@
 !assets/**
 !guides/
 !guides/**
+!llms.txt
+!compare/
+!compare/**
+!pricing/
+!pricing/**
+!data-safety/
+!data-safety/**
+!security/
+!security/**
+!changelog/
+!changelog/**
