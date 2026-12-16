@@ -134,7 +134,7 @@
                 "name": "How long are sync logs kept?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "90 days. After that they are deleted automatically."
+                  "text": "Until your store data is deleted, which happens after you uninstall. Older logs may move to a private archive, and that is deleted too. You can ask for deletion sooner."
                 }
               },
               {
@@ -309,8 +309,8 @@
             <ul>
               <li>We store your store domain, SKUs, barcodes, quantities and sync history.</li>
               <li>We don’t collect customer personal data, order details or payment details.</li>
-              <li>Sync logs are deleted after 90 days.</li>
-              <li>After you uninstall, our policy is to delete store data within 48 hours.</li>
+              <li>After you uninstall, syncing stops and your access token is deleted.</li>
+              <li>Shopify sends us a deletion request 48 hours after you uninstall, and we then delete your store data.</li>
               <li>We don’t sell or rent your data, or share it for marketing.</li>
             </ul>
             <p>This page explains the <a href="/privacy">privacy policy</a> in plain words. If the two ever differ, the policy applies.</p>
@@ -323,12 +323,12 @@
                   <tr><th scope="col">Data</th><th scope="col">Why we need it</th><th scope="col">How long</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Store domain and owner email</td><td>To identify your store and contact you about it</td><td>While the app is installed</td></tr>
-                  <tr><td>Shopify access token, encrypted</td><td>To read and update inventory for you</td><td>While the app is installed</td></tr>
-                  <tr><td>Variant IDs, SKUs, barcodes and quantities</td><td>To match products and sync stock</td><td>While the app is installed</td></tr>
-                  <tr><td>Connections between your stores</td><td>To know which store updates which</td><td>While the app is installed</td></tr>
-                  <tr><td>Sync logs: quantities, times and status</td><td>To show your Activity Log and trace problems</td><td>90 days</td></tr>
-                  <tr><td>Your plan</td><td>To apply the right limits. Shopify handles the payment</td><td>While the app is installed</td></tr>
+                  <tr><td>Store domain and owner email</td><td>To identify your store and contact you about it</td><td>Until your store data is deleted</td></tr>
+                  <tr><td>Shopify access token</td><td>To read and update inventory for you</td><td>Deleted when you uninstall</td></tr>
+                  <tr><td>Variant IDs, SKUs, barcodes and quantities</td><td>To match products and sync stock</td><td>Until your store data is deleted</td></tr>
+                  <tr><td>Connections between your stores</td><td>To know which store updates which</td><td>Until your store data is deleted</td></tr>
+                  <tr><td>Sync logs: quantities, times and status</td><td>To show your Activity Log and trace problems</td><td>Until your store data is deleted. Older logs may move to a private archive, which is deleted too</td></tr>
+                  <tr><td>Your plan</td><td>To apply the right limits. Shopify handles the payment</td><td>Until your store data is deleted</td></tr>
                 </tbody>
               </table>
             </div>
@@ -348,7 +348,7 @@
               <li><strong>Syncing stops.</strong> Shopify ends the app’s access to your store.</li>
               <li><strong>Your stock stays as it is.</strong> Your products and quantities live in Shopify, and uninstalling does not reset them.</li>
               <li><strong>Your stores stop following each other.</strong> From then on each one keeps its own count, so plan for that if both are selling.</li>
-              <li><strong>Your data is deleted.</strong> Our policy is to delete all store data within 48 hours.</li>
+              <li><strong>Your data is deleted.</strong> Shopify sends apps a deletion request 48 hours after an uninstall. When it arrives, we delete your store’s records, mappings, rules and logs.</li>
             </ol>
             <p>If you want a copy of your sync history, ask for it before you uninstall.</p>
           </section>
@@ -380,7 +380,7 @@
             <h3>What happens to my inventory if I uninstall StockBridge?</h3>
             <p>Your quantities stay in Shopify as they are. Syncing stops, so from that point each store keeps its own count.</p>
             <h3>How long are sync logs kept?</h3>
-            <p>90 days. After that they are deleted automatically.</p>
+            <p>Until your store data is deleted, which happens after you uninstall. Older logs may move to a private archive, and that is deleted too. You can ask for deletion sooner.</p>
             <h3>Where is my data stored?</h3>
             <p>The database is hosted on Railway in the United States (us-west2 region).</p>
           </section>
@@ -391,7 +391,7 @@
           <h2>Keep exploring</h2>
           <div class="guide-grid">
             <a class="guide-card" href="/security/"><div class="guide-art" aria-hidden="true"><span class="art-symbol"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg></span></div>
-              <div class="guide-card-body"><span>Security</span><h3>How StockBridge protects access</h3><p>Permissions, encryption, and how to report a problem.</p><span class="text-link">Read more <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></span></div></a>
+              <div class="guide-card-body"><span>Security</span><h3>How StockBridge protects access</h3><p>Permissions, access, and how to report a problem.</p><span class="text-link">Read more <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></span></div></a>
             <a class="guide-card" href="/pricing/"><div class="guide-art" aria-hidden="true"><span class="art-symbol"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chart"></use></svg></span></div>
               <div class="guide-card-body"><span>Pricing</span><h3>StockBridge plans and prices</h3><p>Every plan and limit in one table, with worked examples.</p><span class="text-link">Read more <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></span></div></a>
           </div>

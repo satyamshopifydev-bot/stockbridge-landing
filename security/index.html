@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Security at StockBridge: Access, Encryption and Contact</title>
-    <meta name="description" content="How StockBridge protects your Shopify store: the four permissions it uses, how access tokens are encrypted, and how to report a security problem." />
+    <title>Security at StockBridge: Permissions, Access and Contact</title>
+    <meta name="description" content="How StockBridge protects your Shopify store: the four permissions it uses, what it cannot see, how access ends when you uninstall, and how to report a problem." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#16342d" />
     <link rel="canonical" href="https://stockbridgeapp.com/security/" />
@@ -13,16 +13,16 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="StockBridge" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="Security at StockBridge: Access, Encryption and Contact" />
-    <meta property="og:description" content="How StockBridge protects your Shopify store: the four permissions it uses, how access tokens are encrypted, and how to report a security problem." />
+    <meta property="og:title" content="Security at StockBridge: Permissions, Access and Contact" />
+    <meta property="og:description" content="How StockBridge protects your Shopify store: the four permissions it uses, what it cannot see, how access ends when you uninstall, and how to report a problem." />
     <meta property="og:url" content="https://stockbridgeapp.com/security/" />
     <meta property="og:image" content="https://stockbridgeapp.com/assets/stockbridge-social.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="StockBridge — Shopify inventory sync. More stores. Less busywork." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Security at StockBridge: Access, Encryption and Contact" />
-    <meta name="twitter:description" content="How StockBridge protects your Shopify store: the four permissions it uses, how access tokens are encrypted, and how to report a security problem." />
+    <meta name="twitter:title" content="Security at StockBridge: Permissions, Access and Contact" />
+    <meta name="twitter:description" content="How StockBridge protects your Shopify store: the four permissions it uses, what it cannot see, how access ends when you uninstall, and how to report a problem." />
     <meta name="twitter:image" content="https://stockbridgeapp.com/assets/stockbridge-social.png" />
     <meta name="twitter:image:alt" content="StockBridge — inventory sync for Shopify stores" />
     <link
@@ -69,7 +69,7 @@
           {
             "@type": "Article",
             "headline": "Security: how StockBridge protects access to your store",
-            "description": "How StockBridge protects your Shopify store: the four permissions it uses, how access tokens are encrypted, and how to report a security problem.",
+            "description": "How StockBridge protects your Shopify store: the four permissions it uses, what it cannot see, how access ends when you uninstall, and how to report a problem.",
             "mainEntityOfPage": "https://stockbridgeapp.com/security/",
             "url": "https://stockbridgeapp.com/security/",
             "datePublished": "2026-12-16",
@@ -131,18 +131,10 @@
               },
               {
                 "@type": "Question",
-                "name": "How are Shopify access tokens stored?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "They are encrypted with AES-256-GCM before they are saved."
-                }
-              },
-              {
-                "@type": "Question",
                 "name": "How do I remove StockBridge’s access?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Uninstall it from your Shopify admin. Shopify ends the app’s access, and our policy is to delete your store data within 48 hours."
+                  "text": "Uninstall it from your Shopify admin. Shopify ends the app’s access. It sends us a deletion request 48 hours later, and we then delete your store data."
                 }
               }
             ]
@@ -324,9 +316,8 @@
           <section aria-labelledby="encryption">
             <h2 id="encryption">How access is protected</h2>
             <ul>
-              <li>Shopify access tokens are encrypted with AES-256-GCM before we store them.</li>
+              <li>When you uninstall, we delete your store’s access token.</li>
               <li>Data moving between Shopify, StockBridge and your browser uses TLS 1.2 or later.</li>
-              <li>The Redis cache is encrypted in storage and in transit.</li>
               <li>You sign in through Shopify. StockBridge has no separate password to leak.</li>
               <li>Shopify processes all payments, so we never see card details.</li>
             </ul>
@@ -338,7 +329,7 @@
               <li>Both stores must install the app and accept the connection.</li>
               <li>Only the variants you map are synced. You review the pairs first.</li>
               <li>You choose the direction. With one-way sync, the destination never changes the source.</li>
-              <li>The Activity Log shows quantities, time and status for each sync, for 90 days.</li>
+              <li>The Activity Log shows quantities, time and status for each sync.</li>
             </ul>
           </section>
           <section aria-labelledby="you">
@@ -361,10 +352,8 @@
             <p>No. It has permission to read products and to write inventory. It has no permission to edit products.</p>
             <h3>Can StockBridge see my customers or orders?</h3>
             <p>No. It doesn’t request customer or order permissions.</p>
-            <h3>How are Shopify access tokens stored?</h3>
-            <p>They are encrypted with AES-256-GCM before they are saved.</p>
             <h3>How do I remove StockBridge’s access?</h3>
-            <p>Uninstall it from your Shopify admin. Shopify ends the app’s access, and our policy is to delete your store data within 48 hours.</p>
+            <p>Uninstall it from your Shopify admin. Shopify ends the app’s access. It sends us a deletion request 48 hours later, and we then delete your store data.</p>
           </section>
         </article>
       </div>

@@ -10,7 +10,7 @@ Facts as of December 2026:
 - Growth: $34.99/month or $349/year, 5 stores, 5,000 SKUs per connection, percentage sync, drift analytics, 20 sync rules.
 - Business: $79.99/month or $799/year, 10 stores, 20,000 SKUs per connection, multi-location mapping, API access, 50 sync rules.
 - Trial: 14 days on paid plans. Only the source store pays. Destination stores connect free.
-- Data: no customer or order data is collected. Sync logs are kept for 90 days.
+- Data: no customer or order data is collected. Store data is deleted after uninstall, when Shopify sends its deletion request (48 hours later).
 - It lowers the risk of overselling. It cannot guarantee that overselling never happens.
 
 ## Product
@@ -19,7 +19,7 @@ Facts as of December 2026:
 - [Pricing](https://stockbridgeapp.com/pricing/): every plan and limit
 - [Changelog](https://stockbridgeapp.com/changelog/): updates
 - [Data safety](https://stockbridgeapp.com/data-safety/): what is stored, retention, uninstall
-- [Security](https://stockbridgeapp.com/security/): permissions and encryption
+- [Security](https://stockbridgeapp.com/security/): permissions and access
 
 ## Guides
 
