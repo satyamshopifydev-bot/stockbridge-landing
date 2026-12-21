@@ -218,7 +218,7 @@
 
       <h1>Privacy Policy</h1>
       <p class="meta">
-        Last updated: March 24, 2026 &middot; Effective: March 15, 2026
+        Last updated: December 21, 2026 &middot; Effective: March 15, 2026
       </p>
 
       <p class="lede">
@@ -232,8 +232,7 @@
       <p>When you install StockBridge, we collect:</p>
       <ul>
         <li>
-          <strong>Store Information:</strong> Shopify store domain, access
-          tokens (encrypted with AES-256-GCM), store owner email
+          <strong>Store Information:</strong> Shopify store domain, access tokens, store owner email
         </li>
         <li>
           <strong>Product Data:</strong> Product variant IDs, SKUs, barcodes,
@@ -250,11 +249,22 @@
         <li>
           <strong>Billing Data:</strong> Subscription plan information
           (processed by Shopify Billing &mdash; we do not store payment details)
-        </li>
-      </ul>
+          </li>
+          <li>
+            <strong>Order Data (optional):</strong> Only if you allow
+            StockBridge to read orders, a permission you can decline or remove
+            at any time. For each order we read only the product variant, SKU,
+            quantity, location, sales channel and refund or restock details,
+            with the order ID and dates. We use it only to tell sales and
+            refunds apart from stock that someone changed by hand. We do not
+            store order data; it is read when a stock change is checked and
+            then discarded
+          </li>
+        </ul>
       <p>
-        We do NOT collect: customer personal data, order details, financial
-        information, or any data not directly related to inventory sync.
+        We do NOT collect: customer names, email addresses, phone numbers or
+          addresses, payment or financial information, or any data not
+          directly related to inventory sync.
       </p>
 
       <h2>2. How We Use Your Information</h2>
@@ -262,14 +272,18 @@
         <li>
           Synchronizing inventory quantities across your connected Shopify
           stores in real-time
-        </li>
+          </li>
+          <li>
+            Counting sales and refunds correctly, so they are not mistaken for
+            stock changed by hand (only if you allow order access)
+          </li>
         <li>
           Displaying sync analytics, health scores, and activity logs in your
           dashboard
         </li>
         <li>
           Sending email notifications about sync failures, plan limits, and
-          weekly summaries (only if you opt in)
+          weekly summaries (you can change these in Settings)
         </li>
         <li>Providing customer support when you contact us</li>
         <li>Improving the StockBridge service</li>
@@ -284,20 +298,13 @@
       <h2>3. Data Storage &amp; Security</h2>
       <ul>
         <li>
-          <strong>Database:</strong> PostgreSQL on Railway (us-west2 region,
-          USA)
+          <strong>Database:</strong> PostgreSQL on Railway (us-west2 region, USA). Railway encrypts stored data and backups on disk
         </li>
         <li>
-          <strong>Cache:</strong> Redis on Upstash (encrypted at rest and in
-          transit)
+          <strong>Cache:</strong> Redis on Upstash (connections use TLS)
         </li>
         <li>
-          <strong>Token Encryption:</strong> All Shopify access tokens encrypted
-          with AES-256-GCM before storage
-        </li>
-        <li>
-          <strong>Transport Security:</strong> All data in transit uses TLS 1.2+
-          encryption
+          <strong>Transport Security:</strong> Data sent between your browser, Shopify and StockBridge uses HTTPS
         </li>
         <li>
           <strong>Email:</strong> Transactional emails sent via Resend
@@ -309,11 +316,10 @@
       <ul>
         <li>Data is retained while your StockBridge account is active</li>
         <li>
-          Activity/sync logs are kept for 90 days then automatically purged
+          Sync logs are kept in the app for about 30 days, then moved to a private archive. They are deleted when your store data is deleted
         </li>
         <li>
-          On app uninstall: all store data is deleted within 48 hours per GDPR
-          requirements
+          After you uninstall, Shopify asks us to delete your store data 48 hours later, and we delete it then
         </li>
         <li>
           You may request immediate deletion by contacting
