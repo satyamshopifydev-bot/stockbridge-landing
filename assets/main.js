@@ -38,7 +38,7 @@ if (scene) {
   const el = (tag, at) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
   // From the inner edge of each shop to the logo.
   const draw = () => {
-    const box = scene.getBoundingClientRect(), mid = $("img", hub).getBoundingClientRect(), hx = mid.left - box.left + mid.width / 2, hy = mid.top - box.top + mid.height / 2, narrow = box.width < 600;
+    const box = scene.getBoundingClientRect(), mid = $("img", hub).getBoundingClientRect(), hx = mid.left - box.left + mid.width / 2, hy = mid.top - box.top + mid.height / 2, narrow = true;
     lines = shops.map((shop) => {
       const r = shop.getBoundingClientRect(), left = r.left + r.width / 2 < mid.left + mid.width / 2, top = r.top < mid.top;
       const x = narrow ? r.left - box.left + r.width / 2 : (left ? r.right : r.left) - box.left, y = narrow ? (top ? r.bottom : r.top) - box.top : r.top - box.top + r.height / 2;

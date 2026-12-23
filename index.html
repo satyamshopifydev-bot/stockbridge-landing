@@ -6,12 +6,12 @@
 <title>Shopify Inventory Sync for Multiple Stores | StockBridge</title>
 <meta name="description" content="Keep stock the same in all your Shopify stores. Match products by SKU or barcode, sync one way or both ways, and pay for one store only: the stores you connect are free.">
 <link rel="canonical" href="https://stockbridgeapp.com/">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#16342d">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="StockBridge">
 <meta property="og:title" content="Shopify Inventory Sync for Multiple Stores | StockBridge"><meta property="og:description" content="Keep stock the same in all your Shopify stores. Match products by SKU or barcode, sync one way or both ways, and pay for one store only: the stores you connect are free.">
 <meta property="og:url" content="https://stockbridgeapp.com/"><meta property="og:image" content="https://stockbridgeapp.com/assets/stockbridge-social.png">
-<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{const t=localStorage.getItem("sb-theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="stylesheet" href="/assets/main.css">
 <script src="/assets/main.js" defer></script>
@@ -36,13 +36,14 @@
 <main id="main">
 <section class="hero">
   <svg width="0" height="0" class="defs" aria-hidden="true"><defs><linearGradient id="mb" x1="0" x2="1"><stop offset="0" stop-color="#e8835c"/><stop offset=".55" stop-color="#d9663f"/><stop offset="1" stop-color="#b34a28"/></linearGradient><linearGradient id="mh" x1="0" x2="1"><stop offset="0" stop-color="#b34a28"/><stop offset="1" stop-color="#d9663f"/></linearGradient></defs></svg>
-  <div class="wrap head">
-    <h1>Inventory sync for all your Shopify stores</h1>
+  <div class="wrap split"><div>
+    <p class="label"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.500 8.500V16h13V8.500M2.500 5.500L4 3h12l1.500 2.500a2.500 2.500 0 0 1-5 0 2.500 2.500 0 0 1-5 0 2.500 2.500 0 0 1-5 0z"/></svg>For merchants with more than one Shopify store</p>
+    <h1>Shopify inventory sync. <span>Less busywork.</span></h1>
     <p class="lead">Sell something in one store and the others follow within seconds. You see every change before sync starts.</p>
     <p class="promise"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.500l4 4 8-9"/></svg><span>Pay for one store. <a href="#one-plan">Every store you connect is free.</a></span></p>
     <p class="actions"><a class="btn big" href="https://apps.shopify.com/stockbridge-2">Install on Shopify</a><a class="btn big quiet" href="/docs/set-up-two-stores/">Read the setup guide</a></p>
   </div>
-  <div class="wrap">
+  <div>
     <div class="scene" data-scene>
       <svg class="beams" aria-hidden="true"></svg>
       <article class="store" data-store="0">
@@ -73,13 +74,14 @@
       <svg class="hand" data-hand viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8.500-6.300 1.400L9.500 19z"/></svg>
     </div>
     <p class="under"><span>A working example. Press Buy in any store.</span><button class="btn quiet" type="button" data-play>Pause</button></p>
-  </div>
+  </div></div>
+  <div class="wrap"><ul class="strip"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 10v9.500h15V10M3 7l2-3h14l2 3a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/></svg><b>Only the main store pays</b><span>Connected stores are free</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M18 5v14M20.500 5v14"/></svg><b>SKU and barcode matching</b><span>Same product, any name</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-3.500-3.500M20 16H5l3.500 3.500"/></svg><b>One way or both ways</b><span>You choose where stock goes in</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11H9"/></svg><b>Undo for 90 days</b><span>Stock is saved first</span></li></ul></div>
 </section>
 
 <section id="one-plan" class="one">
   <div class="wrap">
     <div>
-      <h2>Pay for one store. Connect the rest free.</h2>
+      <h2>Pay for one store. <span>Connect the rest free.</span></h2>
       <p class="lead">Some sync apps bill every store that receives stock. With StockBridge the plan sits in your main store. Your wholesale shop, your outlet or your UK store installs the app, enters a code and pays nothing.</p>
       <div class="step" role="group" aria-label="Number of stores"><button type="button" data-less aria-label="One store less">−</button><output data-count>4 stores</output><button type="button" data-more aria-label="One store more">+</button></div>
       <p class="cap">Connect 1 store with Basic or Starter, 3 with Growth, 9 with Business.</p>
@@ -201,6 +203,18 @@
   </div>
 </section>
 
+<section class="guides">
+  <div class="wrap">
+    <h2>Get your setup right</h2>
+    <div class="three">
+      <a class="guide" href="/guides/sync-inventory-between-shopify-stores/"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-3.500-3.500M20 16H5l3.500 3.500"/></svg></span><h3>Connect your stores with a clear setup plan</h3><p>A checklist for stores, variants, sync direction and the first check.</p></a>
+      <a class="guide" href="/guides/sku-barcode-matching/"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M18 5v14M20.500 5v14"/></svg></span><h3>Better matches start with better product data</h3><p>Match the exact variant and handle SKUs that are used twice.</p></a>
+      <a class="guide" href="/guides/available-vs-on-hand/"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg></span><h3>Understand the quantity you are syncing</h3><p>Why sellable stock and physical stock can differ.</p></a>
+    </div>
+    <p style="margin-top:28px"><a class="link" href="/docs/">Open the documentation</a></p>
+  </div>
+</section>
+
 <section id="questions" class="faq">
   <div class="wrap">
     <h2>Questions before you install</h2>
@@ -229,6 +243,10 @@
       <button class="btn big" type="submit">Send message</button>
     </form>
   </div>
+</section>
+
+<section class="close">
+  <div class="wrap"><div><h2>More stores. Less inventory busywork.</h2><p>Install StockBridge, connect your stores, and pay for one of them.</p></div><a class="btn big" href="https://apps.shopify.com/stockbridge-2">Get StockBridge on Shopify</a></div>
 </section>
 </main>
 <footer class="foot">
