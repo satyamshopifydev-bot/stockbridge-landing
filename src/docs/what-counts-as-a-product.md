@@ -10,6 +10,7 @@ A product counts when it is in your **main store** and at least one of its varia
 | A mug with 1 variant, synced to 1 store | 1 |
 | A T-shirt with 24 variants, synced to 3 stores | 1 |
 | A tile with 250 variants | 3 |
+| Two linked listings of the same item | 1 |
 | A product without a match | 0 |
 
 A product with more than 100 variants counts as one product for every 100 variants, rounded up.

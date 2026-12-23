@@ -16,7 +16,7 @@ When you install StockBridge, we collect:
 - **Connection Data:** Which stores are connected to each other for syncing
 - **Billing Data:** Subscription plan information (processed by Shopify Billing — we do not store payment details)
 - **Order Data (optional):** Only if you allow StockBridge to read orders, a permission you can decline or remove at any time. For each order we read only the product variant, SKU, quantity, location, sales channel and refund or restock details, with the order ID and dates. We use it only to tell sales and refunds apart from stock that someone changed by hand. We do not store order data; it is read when a stock change is checked and then discarded
-- **Stock backups:** Before StockBridge changes the stock of many products, it saves the stock levels of the products in sync (product name, SKU, location name, quantities)
+- **Stock backups:** Before StockBridge changes the stock of many products, and every night, it saves the stock levels of the products in sync (product name, SKU, location name, quantities)
 - **Trial and earlier price:** When a store starts a plan, we record the date under a coded form of its address, so that each store has one trial. If the store pays a price that we no longer offer, we record that price too
 - **Record of privacy requests:** When Shopify sends us a privacy request, we record the store address, the date, the type of request and what we did. It doesn't contain customer data
 
@@ -46,7 +46,7 @@ We do NOT collect: customer names, email addresses, phone numbers or addresses, 
 - Sync logs are kept in the app for about 30 days, then moved to a private archive. They are deleted when your store data is deleted
 - After you uninstall, Shopify asks us to delete your store data 48 hours later, and we delete it then
 - You may request immediate deletion by contacting privacy@stockbridgeapp.com
-- Stock backups are kept for 90 days. They are deleted earlier when you delete your StockBridge data, or 48 hours after you uninstall
+- Stock backups before a big change are kept for 90 days, backups of every night for 7 days. They are deleted earlier when you delete your StockBridge data, or 48 hours after you uninstall
 - The start of a trial and an earlier price are kept after you uninstall
 - The record of a privacy request is kept for 2 years
 

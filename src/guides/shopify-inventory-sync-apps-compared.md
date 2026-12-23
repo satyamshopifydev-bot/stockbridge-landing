@@ -14,7 +14,7 @@ This is the largest difference between the apps, and it's easy to miss. A price 
 
 | App | Which store pays | Counted by |
 |---|---|---|
-| **StockBridge** | The main store. Connected stores are free. | Products, once each |
+| **StockBridge** | The main store. Connected stores are free. | Products of the main store. A product in 3 stores counts once. |
 | [Syncio](https://www.syncio.co/pricing) | Each destination store. Source stores also have a plan, by orders, free up to 10 a month. | Products synced to the store |
 | [Huzk](https://sync.huzk.com/) | Each store that receives. A store that only sends can stay on the free plan. | Variants |
 | [Multi-Store Sync Power](https://apps.shopify.com/multi-store-inventory-sync) | The listing doesn't say. | Products per connected store |

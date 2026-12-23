@@ -18,7 +18,12 @@ A backup of the current numbers is saved first, so a restore can be undone too.
 
 ## How long they are kept
 
-90 days. When you uninstall StockBridge, they are deleted with the rest of your data.
+| Backup | Kept for |
+|---|---|
+| Before a big change, or saved by you | 90 days |
+| Every night | 7 days |
+
+When you uninstall StockBridge, they are deleted with the rest of your data.
 
 ## Download
 

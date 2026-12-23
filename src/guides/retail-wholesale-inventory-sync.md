@@ -41,7 +41,11 @@ Two ways to find the number:
 
 ## Packs and cases
 
-Wholesale often sells a case of 12 as its own product. A case and a single candle aren't the same item, so don't match them. The stock of a case would be copied as if it were one candle. Leave cases out of sync, or let wholesale sell single units with a minimum of 12.
+Wholesale often sells a case of 12 as its own product. If you match it with the single candle as a normal pair, 30 candles become 30 cases. A sync app has to know how many pieces are in one case.
+
+In StockBridge you enter that number for the product. 30 candles then show as 2 cases, and a sold case takes 12 candles. [How multipacks work](/docs/multipacks/)
+
+If your app can't do this, leave cases out of sync, or let wholesale sell single units with a minimum of 12.
 
 ## Set it up
 

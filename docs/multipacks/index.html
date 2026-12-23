@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multipacks and cases | StockBridge docs</title>
+<meta name="description" content="Sell single pieces in one store and packs in the other, from the same stock.">
+<link rel="canonical" href="https://stockbridgeapp.com/docs/multipacks/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#121614">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article"><meta property="og:site_name" content="StockBridge"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Multipacks and cases | StockBridge docs"><meta property="og:description" content="Sell single pieces in one store and packs in the other, from the same stock."><meta property="og:url" content="https://stockbridgeapp.com/docs/multipacks/">
+<meta property="og:image" content="https://stockbridgeapp.com/assets/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="StockBridge. Pay for one store, connect the rest free."><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem("sb-theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
+<link rel="stylesheet" href="/assets/main.css">
+<script src="/assets/main.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"StockBridge","item":"https://stockbridgeapp.com/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://stockbridgeapp.com/docs/"},{"@type":"ListItem","position":3,"name":"Multipacks and cases","item":"https://stockbridgeapp.com/docs/multipacks/"}]}]}</script>
+</head>
+<body class="plain">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo.png" alt="" width="34" height="34"><span>Stock<i>Bridge</i></span></a>
+    <nav id="nav" aria-label="Main">
+      <a href="/#product">Features</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/docs/" aria-current="page">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <div class="mode" role="group" aria-label="Colours of the page"><button type="button" data-mode="light" aria-label="Light"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.400"/><path d="M10 2.200v2M10 15.800v2M2.200 10h2M15.800 10h2M4.500 4.500l1.400 1.400M14.100 14.100l1.400 1.400M4.500 15.500l1.400-1.400M14.100 5.900l1.400-1.400"/></svg><span>Light</span></button><button type="button" data-mode="dark" aria-label="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.600 11.900A7 7 0 0 1 8.100 3.400a7 7 0 1 0 8.500 8.500z"/></svg><span>Dark</span></button></div>
+    <a class="btn" href="https://apps.shopify.com/stockbridge-2?utm_source=stockbridgeapp.com&amp;utm_medium=website&amp;utm_campaign=docs_multipacks">Install<span class="long">&nbsp;on Shopify</span></a>
+    <button class="icon-btn menu" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h14M3 13.5h14"/></svg></button>
+  </div>
+</header>
+<main id="main">
+<div class="wrap read"><nav class="side" aria-label="Documentation"><h2>Get started</h2><a href="/docs/set-up-two-stores/">Set up your first two stores</a><a href="/docs/which-store-is-the-main-store/">Which store should be the main store?</a><a href="/docs/check-and-go-live/">Check and go live</a><a href="/docs/connect-a-third-store/">Connect a third store</a><h2>Match products</h2><a href="/docs/match-products/">Match products by SKU or barcode</a><a href="/docs/products-without-a-match/">Products without a match</a><a href="/docs/two-products-share-a-sku/">Two products share a SKU</a><a href="/docs/match-with-csv/">Match with a CSV file</a><a href="/docs/linked-listings/">Two listings of one item</a><h2>Stock and locations</h2><a href="/docs/where-to-enter-new-stock/">Where to enter new stock</a><a href="/docs/pair-locations/">Pair locations</a><a href="/docs/keep-stock-back/">Keep some stock back</a><a href="/docs/sync-rules/">Leave products out with rules</a><a href="/docs/multipacks/" aria-current="page">Multipacks and cases</a><h2>Check and correct</h2><a href="/docs/why-a-product-does-not-sync/">Why a product doesn't sync</a><a href="/docs/needs-review/">Needs review</a><a href="/docs/safety-pause/">Safety pause</a><a href="/docs/backups-and-undo/">Backups and undo</a><a href="/docs/reports-and-insights/">Reports and insights</a><h2>Automate</h2><a href="/docs/shopify-flow/">Shopify Flow</a><a href="/docs/api/">API for stock and matches</a><a href="/docs/webhooks/">Webhooks</a><h2>Plan and account</h2><a href="/docs/what-counts-as-a-product/">What counts as a product</a><a href="/docs/change-or-cancel-a-plan/">Change or cancel a plan</a><a href="/docs/uninstall-and-your-data/">Uninstall and your data</a></nav>
+<article><p class="trail"><a href="/docs/">Documentation</a></p><h1>Multipacks and cases</h1><p class="intro">Sell single pieces in one store and packs in the other, from the same stock.</p>
+<p>Your retail store sells one candle. Your wholesale store sells a case of 12. Both come from the same shelf. A multipack tells StockBridge how many pieces are in one item of the other store.</p>
+<h2 id="example">Example</h2>
+<p>One case holds 12 candles, and 30 candles are on the shelf.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Something happens</th>
+<th>Retail shows</th>
+<th>Wholesale shows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Start</td>
+<td>30 candles</td>
+<td>2 cases</td>
+</tr>
+<tr>
+<td>Wholesale sells 1 case</td>
+<td>18 candles</td>
+<td>1 case</td>
+</tr>
+<tr>
+<td>Retail sells 7 candles</td>
+<td>11 candles</td>
+<td>0 cases</td>
+</tr>
+</tbody></table>
+</div>
+<p>The pieces that don&#39;t fill a case stay sellable in retail.</p>
+<h2 id="set-it">Set it</h2>
+<ol>
+<li>The main store has to be the one that sells single pieces.</li>
+<li>Match the single product with the case, by hand or with a CSV file.</li>
+<li>Open the product in StockBridge. Next to <strong>Multipack</strong>, choose <strong>Change</strong>.</li>
+<li>Enter the pieces in one item, here 12, and save.</li>
+</ol>
+<p>The stock is counted again with the next change.</p>
+<p>For many products, use the column <strong>Quantity Multiplier</strong> in the <a href="/docs/match-with-csv/">CSV file</a>.</p>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>Multipacks work between two stores. A product that syncs with more stores can&#39;t have one yet.</li>
+<li>Do you sell gift boxes with a bundles app? Match the products inside the box, not the box.</li>
+</ul>
+<p class="next"><span>Next: <a class="link" href="/docs/why-a-product-does-not-sync/">Why a product doesn't sync</a></span><span>Something unclear? <a class="link" href="mailto:support@stockbridgeapp.com">Write to us</a></span></p></article>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><a href="#example">Example</a><a href="#set-it">Set it</a><a href="#good-to-know">Good to know</a></nav></div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand">
+      <a class="brand" href="/"><img src="/logo.png" alt="" width="34" height="34"><span>Stock<i>Bridge</i></span></a>
+      <p>Inventory sync for merchants with more than one Shopify store. Made by Meridian Apps in Indore, India.</p>
+    </div>
+    <nav aria-label="Product"><h2>Product</h2><a href="/#product">Features</a><a href="/pricing/">Pricing</a><a href="https://apps.shopify.com/stockbridge-2?utm_source=stockbridgeapp.com&amp;utm_medium=website&amp;utm_campaign=docs_multipacks">Shopify App Store</a></nav>
+    <nav aria-label="Learn"><h2>Learn</h2><a href="/docs/">Documentation</a><a href="/guides/">Guides</a><a href="/guides/shopify-inventory-sync-apps-compared/">Compare apps</a><a href="/#questions">Questions</a></nav>
+    <nav aria-label="Company"><h2>Company</h2><a href="mailto:support@stockbridgeapp.com">support@stockbridgeapp.com</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms of service</a></nav>
+    <p class="legal">© 2026 StockBridge. An independent app, not affiliated with or endorsed by Shopify Inc.</p>
+  </div>
+</footer>
+</body>
+</html>

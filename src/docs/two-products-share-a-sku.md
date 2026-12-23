@@ -22,4 +22,4 @@ You can also leave the SKUs as they are and pick the right product by hand under
 
 ## If they are the same item
 
-Some merchants list one item twice, for example once for the shop and once for Amazon. Shopify counts each listing on its own. Pick the listing that should sync with the other store. Do you need both to show the same number? [Write to us](mailto:support@stockbridgeapp.com) and we look at your setup with you.
+Some merchants list one item twice, for example once for the shop and once for Amazon. Then don't change the SKU. Link the listings, so that both show the same number. [Two listings of one item](/docs/linked-listings/)

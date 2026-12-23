@@ -23,7 +23,7 @@ Enter deliveries and counts in the main listing. A higher number in a linked lis
 
 ## Link many
 
-Under **Products**, open the linked listings and choose **Add many by CSV**. Download the list, write **yes** in the Add column where it is the same item, and upload it. Rows without a yes are skipped. You can undo the import for 7 days.
+Under **Products**, choose **Link listings**, then **Add many by CSV**. Download the list, write **yes** in the Add column where it is the same item, and upload it. Rows without a yes are skipped. You can undo the import for 7 days.
 
 ## Plan and other stores
 
