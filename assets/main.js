@@ -99,7 +99,6 @@ if (bill) {
 if (!still) {
   const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { seen.unobserve(e.target); e.target.classList.replace("wait", "play"); e.target.classList.add("in"); } }), { threshold: 0.3 });
   $$("[data-once]").forEach((ui) => { ui.classList.add("wait"); seen.observe(ui); });
-  $$(".net path").forEach((p) => p.style.setProperty("--len", Math.ceil(p.getTotalLength())));
   $$(".bento article, .three article, .plans article, .bill, .facts div, .quotes blockquote").forEach((card) => { if (card.getBoundingClientRect().top < innerHeight) return; card.style.setProperty("--d", [...card.parentElement.children].indexOf(card) % 4); card.classList.add("rise-in"); seen.observe(card); });
 }
 
