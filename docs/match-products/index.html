@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match products by SKU or barcode | StockBridge docs</title>
+<meta name="description" content="How products are paired, and what to do when one has no match or more than one.">
+<link rel="canonical" href="https://stockbridgeapp.com/docs/match-products/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="StockBridge">
+<meta property="og:title" content="Match products by SKU or barcode | StockBridge docs"><meta property="og:description" content="How products are paired, and what to do when one has no match or more than one.">
+<meta property="og:url" content="https://stockbridgeapp.com/docs/match-products/"><meta property="og:image" content="https://stockbridgeapp.com/assets/stockbridge-social.png">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/main.css">
+<script src="/assets/main.js" defer></script>
+</head>
+<body class="plain">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo.png" alt="" width="32" height="32">StockBridge</a>
+    <nav id="nav" aria-label="Main">
+      <a href="/#setup">How it works</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/guides/">Guides</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a class="btn small" href="https://apps.shopify.com/stockbridge-2">Install<span class="long">&nbsp;on Shopify</span></a>
+    <button class="menu" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
+  </div>
+</header>
+<main id="main">
+<div class="wrap read"><nav class="side" aria-label="Documentation"><h2>Get started</h2><a href="/docs/set-up-two-stores/">Set up your first two stores</a><a href="/docs/check-and-go-live/">Check and go live</a><span class="later">Connect a third store</span><span class="later">Which store should be the main store?</span><h2>Match products</h2><a href="/docs/match-products/" aria-current="page">Match products by SKU or barcode</a><span class="later">Two products share a SKU</span><span class="later">Products without a match</span><span class="later">Match with a CSV file</span><span class="later">Two listings of one item</span><h2>Stock and locations</h2><span class="later">Where to enter new stock</span><span class="later">Pair locations</span><span class="later">Keep some stock back</span><span class="later">Leave products out with rules</span><span class="later">Shared stock for three or more stores</span><h2>Check and correct</h2><span class="later">Needs review</span><span class="later">Why a product doesn't sync</span><span class="later">Safety pause</span><span class="later">Backups and undo</span><span class="later">Reports and insights</span><h2>Automate</h2><span class="later">Shopify Flow</span><span class="later">API for matches</span><span class="later">Webhooks</span><h2>Plan and account</h2><span class="later">What counts as a product</span><span class="later">Change or cancel a plan</span><span class="later">Uninstall and your data</span></nav>
+<article><h1>Match products by SKU or barcode</h1><p class="intro">How products are paired, and what to do when one has no match or more than one.</p>
+<p>A match tells StockBridge that a product in one store and a product in the other are the same item. Only matched products sync.</p>
+<h2 id="how-a-match-is-found">How a match is found</h2>
+<ol>
+<li><strong>SKU.</strong> Both products have the same SKU.</li>
+<li><strong>Barcode.</strong> If no SKU fits, both have the same barcode.</li>
+</ol>
+<p>Matching works for each variant. A T-shirt in four sizes has four matches.</p>
+<figure><img src="/assets/app/setupmatch.webp" width="1497" height="1178" loading="lazy" alt="Matched products, products that need a look, and SKUs used twice"><figcaption>Matched products, products that need a look, and SKUs used twice</figcaption></figure>
+<h2 id="what-the-status-means">What the status means</h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Matched</td>
+<td>Exactly one product fits in each store.</td>
+<td>Nothing.</td>
+</tr>
+<tr>
+<td>Needs a look</td>
+<td>More than one product fits.</td>
+<td>Pick the right one.</td>
+</tr>
+<tr>
+<td>Same SKU twice</td>
+<td>Two products in one store have the same SKU.</td>
+<td>Give each its own SKU in Shopify, then choose <strong>Match again</strong>.</td>
+</tr>
+</tbody></table>
+<h2 id="products-without-a-match">Products without a match</h2>
+<p>They&#39;re listed with the reason, for example no SKU, or not in the other store. Their stock isn&#39;t touched. You can:</p>
+<ul>
+<li>add the same SKU or barcode in Shopify and match again,</li>
+<li>choose the match by hand,</li>
+<li>upload the pairs as a CSV file when there are many.</li>
+</ul>
+<h2 id="when-skus-change-later">When SKUs change later</h2>
+<p>If you change a SKU so that it now belongs to another product, StockBridge doesn&#39;t switch by itself. The product waits until you confirm which one is meant.</p>
+<p class="next"><span>Something unclear? <a class="link" href="mailto:support@stockbridgeapp.com">Write to us</a></span></p></article>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><a href="#how-a-match-is-found">How a match is found</a><a href="#what-the-status-means">What the status means</a><a href="#products-without-a-match">Products without a match</a><a href="#when-skus-change-later">When SKUs change later</a></nav></div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand">
+      <a class="brand" href="/"><img src="/logo.png" alt="" width="32" height="32">StockBridge</a>
+      <p>Inventory sync for merchants with more than one Shopify store. Made by Meridian Apps in Indore, India.</p>
+    </div>
+    <nav aria-label="Product"><h2>Product</h2><a href="/#setup">How it works</a><a href="/#pricing">Pricing</a><a href="https://apps.shopify.com/stockbridge-2">Shopify App Store</a></nav>
+    <nav aria-label="Learn"><h2>Learn</h2><a href="/docs/">Documentation</a><a href="/guides/">Guides</a><a href="/#questions">Questions</a></nav>
+    <nav aria-label="Company"><h2>Company</h2><a href="mailto:support@stockbridgeapp.com">support@stockbridgeapp.com</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms of service</a></nav>
+    <p class="legal">© 2026 StockBridge. An independent app, not affiliated with or endorsed by Shopify Inc.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!--
+title: Shopify Inventory Sync for Multiple Stores | StockBridge
+description: Keep stock the same in all your Shopify stores. Match products by SKU or barcode, sync one way or both ways, and see every change before it is written.
+path: /
+-->
+<section class="hero">
+  <div class="wrap">
+    <h1>One stock count for all your Shopify stores</h1>
+    <div class="hero-side">
+      <p>StockBridge matches your products by SKU or barcode. When something sells in one store, the others follow within seconds.</p>
+      <p class="actions"><a class="btn" href="https://apps.shopify.com/stockbridge-2">Install on Shopify</a><a class="link" href="/docs/set-up-two-stores/">Read the setup guide</a></p>
+    </div>
+  </div>
+  <div class="wrap scene" data-scene>
+    <div class="shop" data-shop="a">
+      <div class="awning" aria-hidden="true"></div>
+      <h2>Your retail store</h2>
+      <svg class="mug" viewBox="0 0 96 80" aria-hidden="true"><path d="M66 24h9a13 13 0 0 1 0 27h-10" fill="none" stroke="#5f8a6f" stroke-width="8"/><path d="M14 12h54v36a18 18 0 0 1-18 18H32a18 18 0 0 1-18-18z" fill="#8fb59b"/><path d="M14 12h54v11H14z" fill="#f4efe2"/></svg>
+      <p class="qty"><output data-qty="a">42</output> in stock</p>
+      <button class="btn small" type="button" data-sell="a">Sell one</button>
+    </div>
+    <div class="bridge">
+      <svg viewBox="0 0 520 210" aria-hidden="true">
+        <path class="cable" d="M0 62 L110 14 Q260 210 410 14 L520 62"/>
+        <path class="hang" d="M40 45V150M75 29V150M145 54V150M180 84V150M215 103V150M260 112V150M305 103V150M340 84V150M375 54V150M445 29V150M480 45V150"/>
+        <path class="tower" d="M110 8V200M410 8V200"/>
+        <path class="deck" d="M0 154H520"/>
+        <g class="tag" data-tag transform="translate(260 128)" opacity="0"><rect x="-30" y="-19" width="60" height="38" rx="6"/><text y="8" text-anchor="middle" data-tag-text>−1</text></g>
+      </svg>
+      <p class="say" role="status" data-say>Sell a mug in either store and watch the other one.</p>
+      <div class="try">
+        <button class="btn ghost small" type="button" data-receive>Receive 10 mugs</button>
+        <label><input type="checkbox" data-buffer> Keep 5 back from wholesale</label>
+      </div>
+    </div>
+    <div class="shop" data-shop="b">
+      <div class="awning" aria-hidden="true"></div>
+      <h2>Your wholesale store</h2>
+      <svg class="mug" viewBox="0 0 96 80" aria-hidden="true"><path d="M66 24h9a13 13 0 0 1 0 27h-10" fill="none" stroke="#5f8a6f" stroke-width="8"/><path d="M14 12h54v36a18 18 0 0 1-18 18H32a18 18 0 0 1-18-18z" fill="#8fb59b"/><path d="M14 12h54v11H14z" fill="#f4efe2"/></svg>
+      <p class="qty"><output data-qty="b">42</output> in stock</p>
+      <button class="btn small" type="button" data-sell="b">Sell one</button>
+    </div>
+  </div>
+</section>
+
+<section id="setup" class="steps">
+  <div class="wrap">
+    <h2>See every change before anything is written</h2>
+    <p class="lead">Setup has five steps and takes about 3 minutes. The first four only read your stores. Stock changes when you press Go live, and the old numbers are saved first.</p>
+    <div class="walk" data-walk>
+      <ol>
+        <li><button type="button" data-pic="start" aria-pressed="true"><b>Say what you run</b><span>Retail and wholesale, several countries, or several brands with one warehouse.</span></button></li>
+        <li><button type="button" data-pic="startjoined" aria-pressed="false"><b>Connect your stores</b><span>Install the app in the other store and enter a code. One plan covers them all.</span></button></li>
+        <li><button type="button" data-pic="setupmatch" aria-pressed="false"><b>Match products</b><span>By SKU, then by barcode. You see what matched and what didn't, with the reason.</span></button></li>
+        <li><button type="button" data-pic="setupflow" aria-pressed="false"><b>Choose where new stock goes in</b><span>In one store or in both. Pick the locations that share stock.</span></button></li>
+        <li><button type="button" data-pic="setuppreview" aria-pressed="false"><b>Check and go live</b><span>Read the old and new number of every product, change what's wrong, then start.</span></button></li>
+      </ol>
+      <figure><img src="/assets/app/start.webp" width="993" height="1587" alt="The StockBridge setup screen for the chosen step" data-img></figure>
+    </div>
+  </div>
+</section>
+
+<section class="doubt">
+  <div class="wrap">
+    <div>
+      <h2>When a number looks wrong, it asks you</h2>
+      <dl>
+        <dt>Needs review</dt><dd>If the stores disagree and StockBridge can't tell which number is right, that product waits. You choose, for one product or for all with the same pattern.</dd>
+        <dt>Safety pause</dt><dd>If many products would drop to 0 at once, syncing stops before the numbers spread. You check them and start again.</dd>
+        <dt>90 days to undo</dt><dd>Stock is saved before every big change. Download the backup, or put the old numbers back.</dd>
+      </dl>
+      <a class="link" href="/docs/check-and-go-live/">How the check works</a>
+    </div>
+    <figure><img src="/assets/app/review.webp" width="1497" height="1414" loading="lazy" alt="The Needs review page, where you choose the right stock number"></figure>
+  </div>
+</section>
+
+<section class="fits">
+  <div class="wrap">
+    <h2>What do your stores share?</h2>
+    <table class="rows">
+      <thead><tr><th>You run</th><th>What you set</th><th>What happens</th></tr></thead>
+      <tbody>
+        <tr><th>Retail and wholesale</th><td>Retail holds the stock. Keep 5 back.</td><td>A large wholesale order lowers retail too. Wholesale never shows your last 5.</td></tr>
+        <tr><th>Stores for several countries</th><td>One warehouse location, up to 10 stores.</td><td>A sale in any country counts in all of them.</td></tr>
+        <tr><th>Several brands, one shelf</th><td>Match by barcode, or upload a CSV.</td><td>Products can have other names and SKUs in each store.</td></tr>
+        <tr><th>One item, several listings</th><td>Link the listings in the same store.</td><td>They show one number, and each sale is taken off it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="pricing" class="price">
+  <div class="wrap">
+    <div class="price-head">
+      <div><h2>Every feature in every plan</h2><p class="lead">Choose a plan in your main store. The stores you connect don't need their own.</p></div>
+      <fieldset class="period"><legend>Show prices</legend><label><input type="radio" name="period" value="m" checked><span>Monthly</span></label><label><input type="radio" name="period" value="y"><span>Yearly</span></label></fieldset>
+    </div>
+    <div class="plans" data-plans data-period="m">
+      <div><h3>Basic</h3><p class="amount"><b>$0</b></p><p>50 products<br>2 stores</p><a class="btn ghost" href="https://apps.shopify.com/stockbridge-2">Choose Basic</a></div>
+      <div><h3>Starter</h3><p class="amount"><b data-m="$9.99" data-y="$99">$9.99</b> <span data-m="a month" data-y="a year">a month</span></p><p>1,000 products<br>2 stores</p><a class="btn ghost" href="https://apps.shopify.com/stockbridge-2">Choose Starter</a></div>
+      <div><h3>Growth</h3><p class="amount"><b data-m="$39.99" data-y="$399">$39.99</b> <span data-m="a month" data-y="a year">a month</span></p><p>5,000 products<br>4 stores</p><a class="btn ghost" href="https://apps.shopify.com/stockbridge-2">Choose Growth</a></div>
+      <div><h3>Business</h3><p class="amount"><b data-m="$99.99" data-y="$999">$99.99</b> <span data-m="a month" data-y="a year">a month</span></p><p>25,000 products<br>10 stores</p><a class="btn ghost" href="https://apps.shopify.com/stockbridge-2">Choose Business</a></div>
+    </div>
+    <p class="fine">Paid plans start with a 14-day trial, once per store. The store count includes your main store. Shopify bills you in US dollars. A product with more than 100 variants counts as one product per 100. <a href="/#contact">Need more than 25,000 products or 10 stores?</a></p>
+  </div>
+</section>
+
+<section class="said">
+  <div class="wrap">
+    <h2>From the Shopify App Store</h2>
+    <div class="quotes">
+      <blockquote><p>“Amazing team! They understood exactly what we needed to do and walked us through the process step by step.”</p><footer><b>Daisysfashions</b>United States, December 2026</footer></blockquote>
+      <blockquote><p>“Stockbridge has made syncing inventory across our B2B and B2C Shopify stores incredibly smooth. The dashboard is intuitive, and their support team has been responsive and excellent throughout.”</p><footer><b>Ekadori Pro</b>India, August 2026</footer></blockquote>
+    </div>
+    <a class="link" href="https://apps.shopify.com/stockbridge-2/reviews">Read all reviews on Shopify</a>
+  </div>
+</section>
+
+<section id="questions" class="faq">
+  <div class="wrap">
+    <h2>Questions before you install</h2>
+    <div>
+      <details><summary>How fast is a sale copied?</summary><p>As soon as Shopify tells us about it, usually within seconds. A higher number waits 2 minutes, so a delivery that you enter in both stores counts once.</p></details>
+      <details><summary>What if two stores sell the last one?</summary><p>Both sales are counted. If more was sold than you had, the product shows up in Needs review and you decide what to do. No sync app can stop a sale in the seconds before the other store is updated. Keeping a few units back makes it rare.</p></details>
+      <details><summary>What if my SKUs are different in each store?</summary><p>Products are matched by barcode too. You can also pick matches by hand or upload them as a CSV file.</p></details>
+      <details><summary>Does it change prices, titles or photos?</summary><p>No. StockBridge only changes the Available stock of matched products, at the locations you choose.</p></details>
+      <details><summary>What happens when I uninstall?</summary><p>Syncing stops and your stock stays as it is. Your data is deleted about 48 hours later, as Shopify requires.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div><h2>Tell us about your stores</h2><p>How many stores, how many products, and what doesn't match today. We answer by email.</p><p><a class="link" href="mailto:support@stockbridgeapp.com">support@stockbridgeapp.com</a></p></div>
+    <form action="https://formsubmit.co/support@stockbridgeapp.com" method="post">
+      <input type="hidden" name="_subject" value="StockBridge Website Contact"><input type="hidden" name="_next" value="https://stockbridgeapp.com/?contact=sent#contact"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
+      <label class="trap" aria-hidden="true">Leave this empty<input name="_honey" tabindex="-1" autocomplete="off"></label>
+      <p class="wide" id="contact-result" tabindex="-1" hidden><b>Thank you. Your message was sent.</b></p>
+      <label>Your name<input id="c-name" name="name" autocomplete="name" required></label>
+      <label>Email<input id="c-email" name="email" type="email" autocomplete="email" required></label>
+      <label class="wide">Store address<input id="c-store" name="store" placeholder="yourstore.com"></label>
+      <label class="wide">What do you need?<textarea id="c-text" name="message" rows="5" required></textarea></label>
+      <button class="btn" type="submit">Send message</button>
+    </form>
+  </div>
+</section>
