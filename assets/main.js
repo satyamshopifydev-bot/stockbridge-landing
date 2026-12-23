@@ -65,6 +65,31 @@ if (demo) {
   setInterval(() => { if (!auto || !seen || document.hidden) return; const [r, s] = ORDER[turn++ % ORDER.length]; if (Number($("[data-cell]", rows[r]).textContent) > 3) sell(rows[r], s); }, 2600);
 }
 
+// The bill: one store pays, the others are at $0. Prices are the monthly ones of the plans below.
+const bill = $("[data-bill]");
+if (bill) {
+  const PLANS = [["Starter", 9.99, 2], ["Growth", 39.99, 4], ["Business", 99.99, 10]], NAMES = ["harbor-wholesale", "harbor-uk", "harbor-outlet", "harbor-canada"];
+  const less = $("[data-less]"), more = $("[data-more]"), money = (n) => `$${n.toFixed(2)}`;
+  let stores = 4, shown = 0;
+  const line = (name, note, price, free, isNew) => {
+    const li = document.createElement("li"), left = document.createElement("span"), small = document.createElement("small"), b = document.createElement("b");
+    small.textContent = note; left.append(name, small); b.textContent = price; if (free) b.className = "free"; if (isNew) li.className = "new";
+    li.append(left, b); return li;
+  };
+  const draw = () => {
+    const [plan, price] = PLANS.find(([, , max]) => stores <= max), joined = stores - 1, some = joined > 4 ? 3 : joined;
+    const lines = [line("harbor-retail", `Main store, ${plan} plan`, money(price))];
+    for (let i = 0; i < some; i++) lines.push(line(NAMES[i], "Connected store", "Free", true, i >= shown));
+    if (joined > some) lines.push(line(`${joined - some} more stores`, "Connected stores", "Free", true));
+    $("[data-lines]").replaceChildren(...lines); shown = some;
+    $("[data-total]").textContent = money(price); $("[data-count]").value = `${stores} stores`;
+    $("[data-same]").textContent = `The same plan in each of ${stores} stores would be ${money(price * stores)}.`;
+    less.disabled = stores === 2; more.disabled = stores === 10;
+  };
+  less.addEventListener("click", () => { stores -= 1; draw(); }); more.addEventListener("click", () => { stores += 1; draw(); });
+  shown = 4; draw();
+}
+
 // Pictures that play once when they are seen. Without motion they show their end state.
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { seen.unobserve(e.target); e.target.classList.replace("wait", "play"); } }), { threshold: 0.6 });
@@ -99,7 +124,7 @@ if (picker) {
     const plans = $$("[data-plan]"), big = (p) => Number(p.dataset.max) >= products && Number(p.dataset.stores) >= stores, fit = plans.find(big);
     plans.forEach((p) => { p.classList.toggle("fits", p === fit); p.classList.toggle("small", !big(p)); });
     const say = $("[data-fit]");
-    if (fit) say.textContent = `${$("h3", fit).textContent} fits: up to ${num(Number(fit.dataset.max))} products in ${fit.dataset.stores} stores.`;
+    if (fit) say.textContent = `${$("h3", fit).textContent} fits: up to ${num(Number(fit.dataset.max))} products, your store and ${fit.dataset.stores - 1} free.`;
     else { const a = document.createElement("a"); a.href = "#contact"; a.textContent = "Tell us about your stores"; say.replaceChildren("This needs a plan made for you. ", a, "."); }
   };
   picker.addEventListener("input", update); picker.addEventListener("submit", (e) => e.preventDefault()); update();

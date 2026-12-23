@@ -1,12 +1,13 @@
 <!--
 title: Shopify Inventory Sync for Multiple Stores | StockBridge
-description: Keep stock the same in all your Shopify stores. Match products by SKU or barcode, sync one way or both ways, and see every change before it is written.
+description: Keep stock the same in all your Shopify stores. Match products by SKU or barcode, sync one way or both ways, and pay for one store only: the stores you connect are free.
 path: /
 -->
 <section class="hero">
   <div class="wrap">
     <h1>Inventory sync for all your Shopify stores</h1>
-    <p class="lead">Sell something in one store and the others follow within seconds. You see every change before sync starts, and you can undo it for 90 days.</p>
+    <p class="lead">Sell something in one store and the others follow within seconds. You see every change before sync starts.</p>
+    <p class="promise"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.500l4 4 8-9"/></svg><span>Pay for one store. <a href="#one-plan">Every store you connect is free.</a></span></p>
     <p class="actions"><a class="btn big" href="https://apps.shopify.com/stockbridge-2">Install on Shopify</a><a class="btn big quiet" href="/docs/set-up-two-stores/">Read the setup guide</a></p>
   </div>
   <div class="wrap">
@@ -23,6 +24,23 @@ path: /
         </div>
       </div>
       <div class="app-foot"><p>An example with three stores. Click a number to sell one.</p><button class="btn quiet" type="button" data-play aria-pressed="true">Pause example</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="one-plan" class="one">
+  <div class="wrap">
+    <div>
+      <h2>Pay for one store. Connect the rest free.</h2>
+      <p class="lead">Some sync apps bill every store that receives stock. With StockBridge the plan sits in your main store. Your wholesale shop, your outlet or your UK store installs the app, enters a code and pays nothing.</p>
+      <div class="step" role="group" aria-label="Number of stores"><button type="button" data-less aria-label="One store less">−</button><output data-count>4 stores</output><button type="button" data-more aria-label="One store more">+</button></div>
+      <p class="cap">Connect 1 store with Basic or Starter, 3 with Growth, 9 with Business.</p>
+    </div>
+    <div class="bill" data-bill>
+      <h3>Your bill each month</h3>
+      <ul data-lines></ul>
+      <p class="total"><span>You pay</span><b data-total>$39.99</b></p>
+      <p class="same" data-same></p>
     </div>
   </div>
 </section>
@@ -59,6 +77,17 @@ path: /
   </div>
 </section>
 
+<section class="uses">
+  <div class="wrap">
+    <h2>Works the way your stores do</h2>
+    <div class="three">
+      <article><svg class="net" viewBox="0 0 340 128" aria-hidden="true"><path d="M30 92C30 -44 310 -44 310 92"/><circle cx="30" cy="92" r="9" class="main"/><circle cx="310" cy="92" r="7"/><text x="30" y="120" text-anchor="start" dx="-14">Retail</text><text x="310" y="120" text-anchor="end" dx="14">Wholesale</text></svg><h3>Retail and wholesale</h3><p>A bulk order lowers retail stock too. Keep a few units back, so wholesale can't sell your last ones.</p></article>
+      <article><svg class="net" viewBox="0 0 340 128" aria-hidden="true"><path d="M30 92C30 35 123 35 123 92"/><path d="M30 92C30 -4 217 -4 217 92"/><path d="M30 92C30 -44 310 -44 310 92"/><circle cx="30" cy="92" r="9" class="main"/><circle cx="123" cy="92" r="7"/><circle cx="217" cy="92" r="7"/><circle cx="310" cy="92" r="7"/><text x="30" y="120" text-anchor="start" dx="-14">US</text><text x="123" y="120" text-anchor="middle" dx="0">Canada</text><text x="217" y="120" text-anchor="middle" dx="0">UK</text><text x="310" y="120" text-anchor="end" dx="14">EU</text></svg><h3>One store per country</h3><p>All of them sell from the same warehouse. A sale in any country counts in every one.</p></article>
+      <article><svg class="net" viewBox="0 0 340 128" aria-hidden="true"><path d="M30 92C30 15 170 15 170 92"/><path d="M30 92C30 -44 310 -44 310 92"/><circle cx="30" cy="92" r="9" class="main"/><circle cx="170" cy="92" r="7"/><circle cx="310" cy="92" r="7"/><text x="30" y="120" text-anchor="start" dx="-14">Main</text><text x="170" y="120" text-anchor="middle" dx="0">Brand A</text><text x="310" y="120" text-anchor="end" dx="14">Brand B</text></svg><h3>Several brands, one shelf</h3><p>Names and SKUs can differ. Match by barcode, by hand or with a CSV file.</p></article>
+    </div>
+  </div>
+</section>
+
 <section class="more">
   <div class="wrap">
     <h2>What you can set up</h2>
@@ -82,7 +111,7 @@ path: /
     <div class="walk" data-walk>
       <ol>
         <li><button type="button" data-pic="start" aria-pressed="false"><b>Say what you run</b><span>Retail and wholesale, several countries, or several brands.</span></button></li>
-        <li><button type="button" data-pic="startjoined" aria-pressed="false"><b>Connect your stores</b><span>Install the app there and enter a code.</span></button></li>
+        <li><button type="button" data-pic="startjoined" aria-pressed="false"><b>Connect your stores</b><span>Install the app there and enter a code. That store pays nothing.</span></button></li>
         <li><button type="button" data-pic="setupmatch" aria-pressed="true"><b>Match products</b><span>By SKU, then by barcode.</span></button></li>
         <li><button type="button" data-pic="setupflow" aria-pressed="false"><b>Choose where new stock goes in</b><span>In one store or in both.</span></button></li>
         <li><button type="button" data-pic="setuppreview" aria-pressed="false"><b>Check and go live</b><span>Read the new numbers, then start.</span></button></li>
@@ -94,8 +123,8 @@ path: /
 
 <section id="pricing" class="price">
   <div class="wrap">
-    <h2>One plan for all your stores</h2>
-    <p class="lead">Every plan has every feature. You pay for the size of your catalog, in your main store only.</p>
+    <h2>One plan, all your stores</h2>
+    <p class="lead">Only your main store pays. The stores you connect are free, and every plan has every feature.</p>
     <form class="picker" data-picker>
       <label for="p-products">Products you want to sync<output data-products>1,000</output></label>
       <input id="p-products" type="range" min="0" max="8" value="3" step="1" list="p-marks">
@@ -103,12 +132,12 @@ path: /
       <fieldset><legend>Pay</legend><div class="seg"><label><input type="radio" name="period" value="m" checked><span>Monthly</span></label><label><input type="radio" name="period" value="y"><span>Yearly</span></label></div></fieldset>
     </form>
     <div class="plans" data-plans>
-      <article data-plan data-max="50" data-stores="2"><h3>Basic</h3><p class="amount"><b>$0</b></p><ul><li>50 products</li><li>2 stores</li></ul><a class="btn quiet" href="https://apps.shopify.com/stockbridge-2">Choose Basic</a></article>
-      <article data-plan data-max="1000" data-stores="2" class="fits"><h3>Starter</h3><p class="amount"><b data-m="$9.99" data-y="$99">$9.99</b> <span data-m="a month" data-y="a year">a month</span></p><ul><li>1,000 products</li><li>2 stores</li></ul><a class="btn quiet" href="https://apps.shopify.com/stockbridge-2">Choose Starter</a></article>
-      <article data-plan data-max="5000" data-stores="4"><h3>Growth</h3><p class="amount"><b data-m="$39.99" data-y="$399">$39.99</b> <span data-m="a month" data-y="a year">a month</span></p><ul><li>5,000 products</li><li>4 stores</li></ul><a class="btn quiet" href="https://apps.shopify.com/stockbridge-2">Choose Growth</a></article>
-      <article data-plan data-max="25000" data-stores="10"><h3>Business</h3><p class="amount"><b data-m="$99.99" data-y="$999">$99.99</b> <span data-m="a month" data-y="a year">a month</span></p><ul><li>25,000 products</li><li>10 stores</li></ul><a class="btn quiet" href="https://apps.shopify.com/stockbridge-2">Choose Business</a></article>
+      <article data-plan data-max="50" data-stores="2"><h3>Basic</h3><p class="amount"><b>$0</b></p><ul><li>50 products</li><li>Your store + 1 free</li></ul><a class="btn quiet" href="https://apps.shopify.com/stockbridge-2">Choose Basic</a></article>
+      <article data-plan data-max="1000" data-stores="2" class="fits"><h3>Starter</h3><p class="amount"><b data-m="$9.99" data-y="$99">$9.99</b> <span data-m="a month" data-y="a year">a month</span></p><ul><li>1,000 products</li><li>Your store + 1 free</li></ul><a class="btn quiet" href="https://apps.shopify.com/stockbridge-2">Choose Starter</a></article>
+      <article data-plan data-max="5000" data-stores="4"><h3>Growth</h3><p class="amount"><b data-m="$39.99" data-y="$399">$39.99</b> <span data-m="a month" data-y="a year">a month</span></p><ul><li>5,000 products</li><li>Your store + 3 free</li></ul><a class="btn quiet" href="https://apps.shopify.com/stockbridge-2">Choose Growth</a></article>
+      <article data-plan data-max="25000" data-stores="10"><h3>Business</h3><p class="amount"><b data-m="$99.99" data-y="$999">$99.99</b> <span data-m="a month" data-y="a year">a month</span></p><ul><li>25,000 products</li><li>Your store + 9 free</li></ul><a class="btn quiet" href="https://apps.shopify.com/stockbridge-2">Choose Business</a></article>
     </div>
-    <p class="fit-say" role="status" data-fit>Starter fits: up to 1,000 products in 2 stores.</p>
+    <p class="fit-say" role="status" data-fit>Starter fits: up to 1,000 products, your store and 1 free.</p>
     <p class="fine">Paid plans start with a 14-day trial, once per store. Shopify bills you in US dollars. A product counts once, however many stores it goes to. With more than 100 variants it counts as one product per 100.</p>
   </div>
 </section>
@@ -132,7 +161,7 @@ path: /
       <details><summary>What if two stores sell the last one?</summary><p>Both sales are counted. If more was sold than you had, the product shows up in Needs review and you decide what to do. Keeping a few units back makes this rare.</p></details>
       <details><summary>What if my SKUs are different in each store?</summary><p>Products are matched by barcode too. You can also pick matches by hand or upload them as a CSV file.</p></details>
       <details><summary>Does it change prices, titles or photos?</summary><p>No. StockBridge only changes the Available stock of matched products, at the locations you choose.</p></details>
-      <details><summary>Do the other stores need their own plan?</summary><p>No. One subscription in your main store covers every store you connect to it.</p></details>
+      <details><summary>Is it really free for the stores I connect?</summary><p>Yes. Only the main store has a plan. The stores you connect install the app, enter your code and get no bill. Your plan says how many stores you can connect: 1 with Basic and Starter, 3 with Growth, 9 with Business.</p></details>
       <details><summary>What happens when I uninstall?</summary><p>Syncing stops and your stock stays as it is. Your data is deleted about 48 hours later, as Shopify requires.</p></details>
     </div>
   </div>
