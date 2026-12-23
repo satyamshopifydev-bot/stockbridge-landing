@@ -6,6 +6,7 @@
   --bg:light-dark(#fff,#0a0d0c); --band:light-dark(#f5f8f6,#101514); --card:light-dark(#fff,#161c1b); --raise:light-dark(#eff4f1,#212927);
   --line:light-dark(#dce5e0,#2a3431); --ink:light-dark(#0c1915,#eef4f1); --soft:light-dark(#50615a,#a3b3ad);
   --brand:light-dark(#0b7d56,#2ed197); --brand-ink:light-dark(#fff,#04180f); --tint:light-dark(#e2f5ec,#12302a);
+  --ok:light-dark(#0b7d56,#2ed197); --ok-bg:light-dark(#e2f5ec,#12302a);
   --warn:light-dark(#8a5200,#f3bd62); --warn-bg:light-dark(#fdf0d8,#33270f); --hot:light-dark(#c2361f,#ff8a70);
   --shade:light-dark(rgb(12 40 30/.26),rgb(0 0 0/.75)); --arc:light-dark(#b9cdc4,#3a4c46);
 }
@@ -38,7 +39,7 @@ section{padding:clamp(64px,8vw,112px) 0}
 .btn.quiet:hover{background:var(--raise)}
 .btn.big{min-height:52px;padding:0 24px;font-size:17px}
 .pill{display:inline-block;padding:3px 9px;border-radius:6px;background:var(--raise);color:var(--soft);font-size:14px;font-weight:500;line-height:1.4;white-space:nowrap}
-.pill.ok{background:var(--tint);color:var(--brand)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
 .pill.warn{background:var(--warn-bg);color:var(--warn)}
 
 .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -63,9 +64,9 @@ section{padding:clamp(64px,8vw,112px) 0}
 .arcs{position:absolute;z-index:1;inset:auto 0 100%;height:min(400px,36vw);pointer-events:none}
 .arcs svg{width:100%;height:100%;overflow:visible}
 .arcs path{fill:none;stroke:var(--arc);stroke-width:2}
-.arcs .run{stroke:var(--brand);stroke-width:4;stroke-linecap:round}
+.arcs .run{stroke:var(--ok);stroke-width:4;stroke-linecap:round}
 .arcs circle{fill:var(--bg);stroke:var(--arc);stroke-width:2}
-.arcs circle.on{stroke:var(--brand);fill:var(--brand)}
+.arcs circle.on{stroke:var(--ok);fill:var(--ok)}
 .app-main{display:grid;grid-template-columns:270px minmax(0,1fr);border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 24px 60px -26px var(--shade);overflow:hidden}
 .app table{width:100%;border-collapse:collapse;table-layout:fixed}
 .app thead th{padding:15px 8px;border-bottom:1px solid var(--line);color:var(--soft);font-size:15px;font-weight:500;text-align:center}
@@ -81,7 +82,7 @@ section{padding:clamp(64px,8vw,112px) 0}
 [data-cell]{min-width:62px;min-height:44px;border:1px solid transparent;border-radius:9px;background:none;font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
 [data-cell]:hover{background:var(--raise)}
 [data-cell].sold{color:var(--hot);border-color:currentColor}
-[data-cell].got{background:var(--tint);color:var(--brand)}
+[data-cell].got{background:var(--ok-bg);color:var(--ok)}
 .feed{order:-1;padding:15px 18px;border-right:1px solid var(--line);background:var(--band);overflow:hidden}
 .feed h2{color:var(--soft);font-size:15px;font-weight:500;letter-spacing:0;line-height:1.55}
 .feed ol{display:grid;gap:15px;margin-top:14px;max-height:232px;overflow:hidden}
