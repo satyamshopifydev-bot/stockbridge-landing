@@ -1,0 +1,32 @@
+---
+title: Where to enter new stock
+about: Deliveries, counts and returns when two stores share one stock.
+words: restock receive delivery purchase order count stocktake add stock increase higher number return refund transfer
+---
+Sales are easy: they count from every store. Deliveries need one rule, because the same boxes must not be added twice.
+
+## Choose one store
+
+Under **Stores**, choose **Edit** next to the connected store. The question is **Where do you add new stock?**
+
+| Answer | A higher number in that store | A higher number in the other store |
+|---|---|---|
+| In your main store (recommended) | is copied | goes back to the shared number |
+| In the other store | is copied | goes back to the shared number |
+| In both stores | is copied | is copied |
+
+With **both stores**, enter each delivery only once, in the store that received it. A higher number waits 2 minutes before it is copied, so a delivery that somebody enters in both stores counts once.
+
+## Counting the shelf
+
+Correct the number in the store where you add stock. Or open the product in StockBridge and choose **Set true stock**: you type what is on the shelf, and every store gets it.
+
+For a full stock count, choose **Pause syncing** on Home first, count, and start again. The setup check then shows what differs before anything is written.
+
+## Returns
+
+Restock a return once, in the store where the order was placed, at the location that syncs.
+
+## Transfers and purchase orders
+
+When Shopify receives a transfer or a purchase order, Available goes up. For StockBridge that is new stock like any other.

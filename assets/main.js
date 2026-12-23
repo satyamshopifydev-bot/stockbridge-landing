@@ -9,16 +9,18 @@ menu?.addEventListener("click", () => showMenu(!nav.classList.contains("open")))
 nav?.addEventListener("click", (e) => e.target.closest("a") && showMenu(false));
 document.addEventListener("keydown", (e) => e.key === "Escape" && nav && showMenu(false));
 
-// Light or dark. Without a choice the site follows the device.
-const root = document.documentElement, wantsDark = matchMedia("(prefers-color-scheme: dark)"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const mode = () => root.dataset.theme || (wantsDark.matches ? "dark" : "light");
-const showMode = () => $$("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode())));
+// The site is dark. Who chooses light gets light on the next visit too (the script in the head sets it).
+const root = document.documentElement, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const showMode = () => {
+  $$("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === root.dataset.theme)));
+  $("meta[name=theme-color]").content = root.dataset.theme === "light" ? "#fdfdfb" : "#121614";
+};
 $$("[data-mode]").forEach((button) => button.addEventListener("click", () => {
   const change = () => { root.dataset.theme = button.dataset.mode; showMode(); };
   if (document.startViewTransition && !still) document.startViewTransition(change); else change();
   try { localStorage.setItem("sb-theme", button.dataset.mode); } catch { /* private window: the choice lasts for this page */ }
 }));
-wantsDark.addEventListener("change", showMode); showMode();
+showMode();
 
 // The hero. One shop sells, StockBridge passes it on, the other shops follow.
 // One calm movement: a dot along a line, then the new number fades in. It never talks to a store.
@@ -135,6 +137,10 @@ if (picker) {
   };
   picker.addEventListener("input", update); picker.addEventListener("submit", (e) => e.preventDefault()); update();
 }
+
+// The list of articles is longer than the window: start at the open one.
+const side = $(".side"), here = $(".side [aria-current]");
+if (here) side.scrollTop = here.getBoundingClientRect().top - side.getBoundingClientRect().top - 120;
 
 // Docs search: every word has to occur; a match in the title comes first.
 const find = $("[data-find]"), hits = $("[data-hits]");

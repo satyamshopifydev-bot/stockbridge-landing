@@ -1,0 +1,14 @@
+    <form class="picker" data-picker>
+      <label for="p-products">Products you want to sync<output data-products>1,000</output></label>
+      <input id="p-products" type="range" min="0" max="8" value="3" step="1" list="p-marks">
+      <fieldset><legend>Stores, the main store included</legend><div class="seg"><label><input type="radio" name="stores" value="2" checked><span>2</span></label><label><input type="radio" name="stores" value="4"><span>3 to 4</span></label><label><input type="radio" name="stores" value="10"><span>5 to 10</span></label><label><input type="radio" name="stores" value="99"><span>11 or more</span></label></div></fieldset>
+      <fieldset><legend>Pay</legend><div class="seg"><label><input type="radio" name="period" value="m" checked><span>Monthly</span></label><label><input type="radio" name="period" value="y"><span>Yearly</span></label></div></fieldset>
+    </form>
+    <div class="plans" data-plans>
+      <article data-plan data-max="50" data-stores="2"><h3>Basic</h3><p class="amount"><b>$0</b></p><ul><li>50 products</li><li>Your store + 1 free</li></ul><a class="btn quiet" href="https://apps.shopify.com/stockbridge-2">Choose Basic</a></article>
+      <article data-plan data-max="1000" data-stores="2" class="fits"><h3>Starter</h3><p class="amount"><b data-m="$9.99" data-y="$99">$9.99</b> <span data-m="a month" data-y="a year">a month</span></p><ul><li>1,000 products</li><li>Your store + 1 free</li></ul><a class="btn quiet" href="https://apps.shopify.com/stockbridge-2">Choose Starter</a></article>
+      <article data-plan data-max="5000" data-stores="4"><h3>Growth</h3><p class="amount"><b data-m="$39.99" data-y="$399">$39.99</b> <span data-m="a month" data-y="a year">a month</span></p><ul><li>5,000 products</li><li>Your store + 3 free</li></ul><a class="btn quiet" href="https://apps.shopify.com/stockbridge-2">Choose Growth</a></article>
+      <article data-plan data-max="25000" data-stores="10"><h3>Business</h3><p class="amount"><b data-m="$99.99" data-y="$999">$99.99</b> <span data-m="a month" data-y="a year">a month</span></p><ul><li>25,000 products</li><li>Your store + 9 free</li></ul><a class="btn quiet" href="https://apps.shopify.com/stockbridge-2">Choose Business</a></article>
+    </div>
+    <p class="fit-say" role="status" data-fit>Starter fits: up to 1,000 products, your store and 1 free.</p>
+    <p class="fine">Paid plans start with a 14-day trial, once per store. Shopify bills you in US dollars. A product counts once, however many stores it goes to. With more than 100 variants it counts as one product per 100.</p>

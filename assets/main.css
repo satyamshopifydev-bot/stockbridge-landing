@@ -2,7 +2,7 @@
    Every colour is a token with a light and a dark value. */
 @font-face{font-family:Manrope;src:url(fonts/manrope-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
 :root{
-  color-scheme:light dark;
+  color-scheme:dark;
   /* The StockBridge greens on warm paper. Lime only on dark green. Amber and red only say how stock is doing. */
   --bg:light-dark(#fdfdfb,#121614); --band:light-dark(#f6f8f3,#161b19); --card:light-dark(#fff,#1c2220); --raise:light-dark(#edf2ea,#272e2b);
   --line:light-dark(#e6ebe3,#2d3532); --ink:light-dark(#2a433c,#e6ebe8); --soft:light-dark(#5b6b65,#9ea9a4); --arc:light-dark(#d5e0d7,#38423e);
@@ -155,7 +155,7 @@ section{padding:clamp(64px,8vw,112px) 0}
 .mini s{color:var(--soft);text-decoration-color:transparent}
 .play .mini b{animation:show .7s calc(var(--i)*.18s + .3s) both var(--glide)}
 .play .mini .pill{animation:show .7s calc(var(--i)*.18s + .5s) both var(--glide)}
-.play .shelfs [data-z]{animation:zero .7s calc(var(--n)*.25s + .4s) both var(--glide)}
+.play .shelfs [data-z]{animation:zero .7s calc(var(--n)*.12s + .4s) both var(--glide)}
 .play.stop .warn{animation:show .6s 2s both var(--glide)}
 .wait .mini b,.wait .mini .pill,.wait.stop .warn{opacity:0}.wait .shelfs [data-z]{background:light-dark(#d3e4d5,#36493f)}
 @keyframes show{from{opacity:0}}@keyframes zero{from{background:light-dark(#d3e4d5,#36493f)}}
@@ -240,7 +240,7 @@ details p{padding:0 40px 22px 4px;color:var(--soft)}
 .guide{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--card);text-decoration:none}
 .guide:hover{border-color:var(--link)}.guide:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
 .guide>span{display:grid;place-items:center;height:128px;background:var(--g)}
-.guide:nth-child(1){--g:light-dark(#e6eedb,#242c27)}.guide:nth-child(2){--g:light-dark(#f0eadf,#2c2a25)}.guide:nth-child(3){--g:light-dark(#e5ebe9,#242b2c)}
+
 .guide svg{width:58px;padding:15px;border-radius:13px;background:var(--card);fill:none;stroke:var(--link);stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round;box-shadow:0 10px 20px -12px var(--shade)}
 .guide h3{margin:20px 22px 0}.guide p{margin:8px 22px 24px;min-height:0;color:var(--soft);font-size:16px}
 .close{padding:clamp(44px,5vw,68px) 0;background:var(--deep)}
@@ -322,5 +322,22 @@ article h1{font-size:clamp(32px,3.8vw,44px);line-height:1.08}
 }
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* The app is white in the Shopify admin; on the dark site its pictures are a little dimmer. */
 :root[data-theme=dark] :is(.walk,.read) figure img{filter:brightness(.84)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.walk,.read) figure img{filter:brightness(.84)}}
+
+/* Guides, prices, legal pages and the page for a wrong address */
+.guide-page{grid-template-columns:minmax(0,1fr) 210px;max-width:1010px}
+.trail{font-size:16px}.trail a{color:var(--soft);text-decoration:none;font-weight:600}.trail a:hover{color:var(--ink);text-decoration:underline}
+.read article>.trail+h1{margin-top:10px}.by{color:var(--soft);font-size:15px}
+.scroll{overflow-x:auto}
+.read :not(pre)>code{padding:2px 6px;border-radius:5px;background:var(--raise);font-size:.9em;overflow-wrap:anywhere}
+.read pre{padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--band);overflow-x:auto;font-size:15px;line-height:1.6}
+.try{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;margin-top:56px!important;padding:26px 28px;border-radius:18px;background:var(--deep)}
+.try>div{flex:1 1 300px}.read .try h2{margin:0;font-size:23px}.try p{margin-top:8px;color:var(--soft)}.read article .try .btn{text-decoration:none}
+.guides.all{background:none;border:0}.guides.all .three{margin-top:0}
+.guide:nth-child(3n+1){--g:light-dark(#e6eedb,#242c27)}.guide:nth-child(3n+2){--g:light-dark(#f0eadf,#2c2a25)}.guide:nth-child(3n){--g:light-dark(#e5ebe9,#242b2c)}
+.ticks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 32px;margin-top:32px}
+.ticks li{position:relative;padding-left:32px}.ticks li::before{content:"";position:absolute;left:4px;top:5px;width:15px;height:8px;border:solid var(--link);border-width:0 0 2.500px 2.500px;transform:rotate(-45deg)}
+.lost{min-height:56vh;border:0;background:none}
+@media(max-width:860px){.ticks{grid-template-columns:minmax(0,1fr)}.guide-page{grid-template-columns:minmax(0,1fr)}}
+.plans-page .picker{margin-top:0}.plans-page{padding-block:clamp(40px,5vw,64px)}

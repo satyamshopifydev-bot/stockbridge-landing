@@ -6,6 +6,7 @@
 !404.html
 !robots.txt
 !sitemap.xml
+!_headers
 !logo.png
 !og-image.png
 !favicon.ico
@@ -14,3 +15,7 @@
 !assets/**
 !guides/
 !guides/**
+!docs/
+!docs/**
+!pricing/
+!pricing/**

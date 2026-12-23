@@ -1,6 +1,6 @@
 <!--
 title: Shopify Inventory Sync for Multiple Stores | StockBridge
-description: Keep stock the same in all your Shopify stores. Match products by SKU or barcode, sync one way or both ways, and pay for one store only: the stores you connect are free.
+description: Keep stock the same in all your Shopify stores. Match by SKU or barcode, sync both ways, and pay for one store: the ones you connect are free.
 path: /
 -->
 <section class="hero">
@@ -10,7 +10,7 @@ path: /
     <h1>Shopify inventory sync. <span>Less busywork.</span></h1>
     <p class="lead">Sell something in one store and the others follow within seconds. You see every change before sync starts.</p>
     <p class="promise"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.500l4 4 8-9"/></svg><span>Pay for one store. <a href="#one-plan">Every store you connect is free.</a></span></p>
-    <p class="actions"><a class="btn big" href="https://apps.shopify.com/stockbridge-2">Install on Shopify</a><a class="btn big quiet" href="/docs/set-up-two-stores/">Read the setup guide</a></p>
+    <p class="actions"><a class="btn big" href="https://apps.shopify.com/stockbridge-2">Install on Shopify</a><a class="btn big quiet" href="/pricing/">See pricing</a></p>
   </div>
   <div>
     <div class="scene" data-scene>
@@ -42,22 +42,7 @@ path: /
   <div class="wrap"><ul class="strip"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 10v9.500h15V10M3 7l2-3h14l2 3a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/></svg><b>Only the main store pays</b><span>Connected stores are free</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M18 5v14M20.500 5v14"/></svg><b>SKU and barcode matching</b><span>Same product, any name</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-3.500-3.500M20 16H5l3.500 3.500"/></svg><b>One way or both ways</b><span>You choose where stock goes in</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11H9"/></svg><b>Undo for 90 days</b><span>Stock is saved first</span></li></ul></div>
 </section>
 
-<section id="one-plan" class="one">
-  <div class="wrap">
-    <div>
-      <h2>Pay for one store. <span>Connect the rest free.</span></h2>
-      <p class="lead">Some sync apps bill every store that receives stock. With StockBridge the plan sits in your main store. Your wholesale shop, your outlet or your UK store installs the app, enters a code and pays nothing.</p>
-      <div class="step" role="group" aria-label="Number of stores"><button type="button" data-less aria-label="One store less">−</button><output data-count>4 stores</output><button type="button" data-more aria-label="One store more">+</button></div>
-      <p class="cap">Connect 1 store with Basic or Starter, 3 with Growth, 9 with Business.</p>
-    </div>
-    <div class="bill" data-bill>
-      <h3>Your bill each month</h3>
-      <ul data-lines></ul>
-      <p class="total"><span>You pay</span><b data-total>$39.99</b></p>
-      <p class="same" data-same></p>
-    </div>
-  </div>
-</section>
+{{one-plan}}
 
 <section id="product">
   <div class="wrap">
@@ -81,7 +66,7 @@ path: /
       </article>
       <article>
         <div><h3>It stops before a mistake spreads</h3><p>When a bad import sets many products to 0, sync pauses. The other stores keep their stock.</p></div>
-        <div class="ui stop" data-once><p><span class="pill warn">Paused</span><span class="pill ok live">Syncing</span> <span class="said-stop">6 of 48 products dropped to 0</span></p><div class="shelfs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i data-z style=--n:0></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i data-z style=--n:1></i><i></i><i></i><i></i><i data-z style=--n:2></i><i></i><i></i><i></i><i></i><i></i><i></i><i data-z style=--n:3></i><i></i><i></i><i></i><i></i><i></i><i data-z style=--n:4></i><i></i><i></i><i></i><i></i><i data-z style=--n:5></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="ui stop" data-once><p><span class="pill warn">Paused</span><span class="pill ok live">Syncing</span> <span class="said-stop">12 of 48 products went to 0</span></p><div class="shelfs" aria-hidden="true"><i></i><i></i><i data-z style="--n:0"></i><i></i><i></i><i data-z style="--n:1"></i><i></i><i data-z style="--n:2"></i><i></i><i></i><i></i><i></i><i data-z style="--n:3"></i><i></i><i></i><i></i><i></i><i></i><i data-z style="--n:4"></i><i></i><i></i><i data-z style="--n:5"></i><i></i><i></i><i data-z style="--n:6"></i><i></i><i></i><i></i><i></i><i data-z style="--n:7"></i><i></i><i></i><i></i><i data-z style="--n:8"></i><i></i><i></i><i></i><i></i><i data-z style="--n:9"></i><i></i><i></i><i></i><i data-z style="--n:10"></i><i></i><i></i><i></i><i data-z style="--n:11"></i><i></i></div></div>
       </article>
       <article class="wide2 flip">
         <div><h3>Undo for 90 days</h3><p>The stock of your stores is saved before every big change. Download it, or put the old numbers back with a preview.</p></div>
@@ -131,7 +116,7 @@ path: /
       <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11zM12 12.200a2.300 2.300 0 1 0 0-4.600 2.300 2.300 0 0 0 0 4.600z"/></svg>Location pairs</dt><dd>Decide which location in one store shares stock with which location in the other.</dd></div>
       <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.500 3v5.500c0 4.500-3 7.700-7.500 9.500-4.500-1.800-7.500-5-7.500-9.500V6zM9 12l2.200 2.200L15.200 10"/></svg>Stock kept back</dt><dd>Keep the last few units out of a store, so wholesale doesn't sell what retail needs.</dd></div>
       <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 9.200a2.200 2.200 0 1 0 0-4.400 2.200 2.200 0 0 0 0 4.400zM9 19.200a2.200 2.200 0 1 0 0-4.400 2.200 2.200 0 0 0 0 4.400z"/></svg>Rules</dt><dd>Leave products out by tag, or handle them differently.</dd></div>
-      <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></svg>Linked listings</dt><dd>Two listings of the same item in one store share one number.</dd></div>
+      <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17H5zM9 4V2.500h6V4M8.500 13l2.500 2.500 4.500-5"/></svg>Count once</dt><dd>Type in what is on the shelf, and every store gets the number.</dd></div>
       <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8.500 16v-4M13 16V8M17.500 16v-6"/></svg>Insights and reports</dt><dd>See failed updates, differences between stores and what runs low.</dd></div>
       <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 13.500h6L10.500 21 19 10.500h-6z"/></svg>Shopify Flow, API, webhooks</dt><dd>Start your own steps when a sync fails or stock runs low.</dd></div>
     </dl>
@@ -159,43 +144,21 @@ path: /
   <div class="wrap">
     <h2>One plan, all your stores</h2>
     <p class="lead">Only your main store pays. The stores you connect are free, and every plan has every feature.</p>
-    <form class="picker" data-picker>
-      <label for="p-products">Products you want to sync<output data-products>1,000</output></label>
-      <input id="p-products" type="range" min="0" max="8" value="3" step="1" list="p-marks">
-      <fieldset><legend>Stores, the main store included</legend><div class="seg"><label><input type="radio" name="stores" value="2" checked><span>2</span></label><label><input type="radio" name="stores" value="4"><span>3 to 4</span></label><label><input type="radio" name="stores" value="10"><span>5 to 10</span></label><label><input type="radio" name="stores" value="99"><span>11 or more</span></label></div></fieldset>
-      <fieldset><legend>Pay</legend><div class="seg"><label><input type="radio" name="period" value="m" checked><span>Monthly</span></label><label><input type="radio" name="period" value="y"><span>Yearly</span></label></div></fieldset>
-    </form>
-    <div class="plans" data-plans>
-      <article data-plan data-max="50" data-stores="2"><h3>Basic</h3><p class="amount"><b>$0</b></p><ul><li>50 products</li><li>Your store + 1 free</li></ul><a class="btn quiet" href="https://apps.shopify.com/stockbridge-2">Choose Basic</a></article>
-      <article data-plan data-max="1000" data-stores="2" class="fits"><h3>Starter</h3><p class="amount"><b data-m="$9.99" data-y="$99">$9.99</b> <span data-m="a month" data-y="a year">a month</span></p><ul><li>1,000 products</li><li>Your store + 1 free</li></ul><a class="btn quiet" href="https://apps.shopify.com/stockbridge-2">Choose Starter</a></article>
-      <article data-plan data-max="5000" data-stores="4"><h3>Growth</h3><p class="amount"><b data-m="$39.99" data-y="$399">$39.99</b> <span data-m="a month" data-y="a year">a month</span></p><ul><li>5,000 products</li><li>Your store + 3 free</li></ul><a class="btn quiet" href="https://apps.shopify.com/stockbridge-2">Choose Growth</a></article>
-      <article data-plan data-max="25000" data-stores="10"><h3>Business</h3><p class="amount"><b data-m="$99.99" data-y="$999">$99.99</b> <span data-m="a month" data-y="a year">a month</span></p><ul><li>25,000 products</li><li>Your store + 9 free</li></ul><a class="btn quiet" href="https://apps.shopify.com/stockbridge-2">Choose Business</a></article>
-    </div>
-    <p class="fit-say" role="status" data-fit>Starter fits: up to 1,000 products, your store and 1 free.</p>
-    <p class="fine">Paid plans start with a 14-day trial, once per store. Shopify bills you in US dollars. A product counts once, however many stores it goes to. With more than 100 variants it counts as one product per 100.</p>
+    {{pricing}}
   </div>
 </section>
 
-<section class="said">
-  <div class="wrap">
-    <h2>From merchants who use it</h2>
-    <div class="quotes">
-      <blockquote><p>“Stockbridge has made syncing inventory across our B2B and B2C Shopify stores incredibly smooth. The dashboard is intuitive, and their support team has been responsive and excellent throughout.”</p><footer><b>Ekadori Pro</b>India, August 2026</footer></blockquote>
-      <blockquote><p>“Amazing team! They understood exactly what we needed to do and walked us through the process step by step.”</p><footer><b>Daisysfashions</b>United States, December 2026</footer></blockquote>
-    </div>
-    <p><a class="link" href="https://apps.shopify.com/stockbridge-2/reviews">Read all reviews on Shopify</a></p>
-  </div>
-</section>
+{{reviews}}
 
 <section class="guides">
   <div class="wrap">
     <h2>Get your setup right</h2>
     <div class="three">
-      <a class="guide" href="/guides/sync-inventory-between-shopify-stores/"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-3.500-3.500M20 16H5l3.500 3.500"/></svg></span><h3>Connect your stores with a clear setup plan</h3><p>A checklist for stores, variants, sync direction and the first check.</p></a>
-      <a class="guide" href="/guides/sku-barcode-matching/"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M18 5v14M20.500 5v14"/></svg></span><h3>Better matches start with better product data</h3><p>Match the exact variant and handle SKUs that are used twice.</p></a>
-      <a class="guide" href="/guides/available-vs-on-hand/"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg></span><h3>Understand the quantity you are syncing</h3><p>Why sellable stock and physical stock can differ.</p></a>
+      {{card does-shopify-sync-inventory-between-stores}}
+      {{card shopify-inventory-sync-apps-compared}}
+      {{card prevent-overselling-multiple-shopify-stores}}
     </div>
-    <p style="margin-top:28px"><a class="link" href="/docs/">Open the documentation</a></p>
+    <p style="margin-top:28px"><a class="link" href="/guides/">All guides</a> &nbsp; <a class="link" href="/docs/">Documentation</a></p>
   </div>
 </section>
 
@@ -229,6 +192,4 @@ path: /
   </div>
 </section>
 
-<section class="close">
-  <div class="wrap"><div><h2>More stores. Less inventory busywork.</h2><p>Install StockBridge, connect your stores, and pay for one of them.</p></div><a class="btn big" href="https://apps.shopify.com/stockbridge-2">Get StockBridge on Shopify</a></div>
-</section>
+{{close}}

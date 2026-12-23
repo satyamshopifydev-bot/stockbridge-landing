@@ -1,8 +1,8 @@
 [
-  {"title":"Get started","about":"From install to the first synced sale.","docs":["set-up-two-stores","check-and-go-live"],"later":["Connect a third store","Which store should be the main store?"]},
-  {"title":"Match products","about":"How StockBridge knows that two products are the same.","docs":["match-products"],"later":["Two products share a SKU","Products without a match","Match with a CSV file","Two listings of one item"]},
-  {"title":"Stock and locations","about":"Which number is copied, and where.","docs":[],"later":["Where to enter new stock","Pair locations","Keep some stock back","Leave products out with rules","Shared stock for three or more stores"]},
-  {"title":"Check and correct","about":"What to do when something looks wrong.","docs":[],"later":["Needs review","Why a product doesn't sync","Safety pause","Backups and undo","Reports and insights"]},
-  {"title":"Automate","about":"Connect StockBridge with other tools.","docs":[],"later":["Shopify Flow","API for matches","Webhooks"]},
-  {"title":"Plan and account","about":"Prices, limits and your data.","docs":[],"later":["What counts as a product","Change or cancel a plan","Uninstall and your data"]}
+  {"title":"Get started","about":"From install to the first synced sale.","docs":["set-up-two-stores","which-store-is-the-main-store","check-and-go-live","connect-a-third-store"]},
+  {"title":"Match products","about":"How StockBridge knows that two products are the same.","docs":["match-products","products-without-a-match","two-products-share-a-sku","match-with-csv","linked-listings"]},
+  {"title":"Stock and locations","about":"Which number is copied, and where.","docs":["where-to-enter-new-stock","pair-locations","keep-stock-back","sync-rules"]},
+  {"title":"Check and correct","about":"What to do when something looks wrong.","docs":["why-a-product-does-not-sync","needs-review","safety-pause","backups-and-undo","reports-and-insights"]},
+  {"title":"Automate","about":"Connect StockBridge with other tools.","docs":["shopify-flow","api","webhooks"]},
+  {"title":"Plan and account","about":"Prices, limits and your data.","docs":["what-counts-as-a-product","change-or-cancel-a-plan","uninstall-and-your-data"]}
 ]

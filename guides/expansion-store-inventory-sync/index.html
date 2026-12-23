@@ -1,553 +1,101 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Shopify Expansion Stores: Share Inventory Across Regions | StockBridge</title>
-    <meta
-      name="description"
-      content="Running separate Shopify stores for the US, UK, EU, or Australia? Learn when Shopify Markets is enough, when expansion stores need inventory sync, and how to set it up."
-    />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#16342d" />
-    <link
-      rel="canonical"
-      href="https://stockbridgeapp.com/guides/expansion-store-inventory-sync/"
-    />
-    <link rel="icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="StockBridge" />
-    <meta property="og:locale" content="en_US" />
-    <meta
-      property="og:title"
-      content="Expansion stores: share inventory across regional Shopify stores | StockBridge"
-    />
-    <meta
-      property="og:description"
-      content="Running separate Shopify stores for the US, UK, EU, or Australia? Learn when Shopify Markets is enough, when expansion stores need inventory sync, and how to set it up."
-    />
-    <meta
-      property="og:url"
-      content="https://stockbridgeapp.com/guides/expansion-store-inventory-sync/"
-    />
-    <meta
-      property="og:image"
-      content="https://stockbridgeapp.com/assets/stockbridge-social.png"
-    />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="StockBridge — Shopify inventory sync. More stores. Less busywork."
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Expansion stores: share inventory across regional Shopify stores | StockBridge"
-    />
-    <meta
-      name="twitter:description"
-      content="Running separate Shopify stores for the US, UK, EU, or Australia? Learn when Shopify Markets is enough, when expansion stores need inventory sync, and how to set it up."
-    />
-    <meta
-      name="twitter:image"
-      content="https://stockbridgeapp.com/assets/stockbridge-social.png"
-    />
-    <meta
-      name="twitter:image:alt"
-      content="StockBridge — inventory sync for Shopify stores"
-    />
-    <link
-      rel="preload"
-      href="/assets/fonts/manrope-latin.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link rel="stylesheet" href="/assets/site.css" />
-    <script src="/assets/site.js" defer></script>
-    <noscript
-      ><style>
-        @media (max-width: 700px) {
-          .site-header {
-            position: static;
-          }
-          .nav-wrap {
-            height: auto;
-            flex-wrap: wrap;
-            padding-block: 16px;
-          }
-          .menu-toggle {
-            display: none;
-          }
-          .nav-links {
-            display: flex;
-            position: static;
-            box-shadow: none;
-            border: 0;
-            padding: 0;
-            width: 100%;
-          }
-        }
-        .demo-controls {
-          display: none;
-        }
-      </style></noscript
-    >
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Article",
-            "headline": "Expansion stores: share inventory across regional Shopify stores",
-            "description": "Running separate Shopify stores for the US, UK, EU, or Australia? Learn when Shopify Markets is enough, when expansion stores need inventory sync, and how to set it up.",
-            "mainEntityOfPage": "https://stockbridgeapp.com/guides/expansion-store-inventory-sync/",
-            "url": "https://stockbridgeapp.com/guides/expansion-store-inventory-sync/",
-            "datePublished": "2026-12-11",
-            "dateModified": "2026-12-11",
-            "author": {
-              "@type": "Organization",
-              "name": "Meridian Apps",
-              "url": "https://stockbridgeapp.com/"
-            },
-            "publisher": {
-              "@type": "Organization",
-              "name": "Meridian Apps",
-              "url": "https://stockbridgeapp.com/",
-              "logo": {
-                "@type": "ImageObject",
-                "url": "https://stockbridgeapp.com/logo.png"
-              }
-            },
-            "image": [
-              "https://stockbridgeapp.com/assets/stockbridge-social.png"
-            ],
-            "inLanguage": "en"
-          },
-          {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "StockBridge",
-                "item": "https://stockbridgeapp.com/"
-              },
-              {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Guides",
-                "item": "https://stockbridgeapp.com/guides/"
-              },
-              {
-                "@type": "ListItem",
-                "position": 3,
-                "name": "Expansion stores: share inventory across regional Shopify stores",
-                "item": "https://stockbridgeapp.com/guides/expansion-store-inventory-sync/"
-              }
-            ]
-          }
-        ]
-      }
-    </script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <svg
-      class="svg-library"
-      aria-hidden="true"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <defs>
-        <symbol id="i-arrow" viewBox="0 0 24 24">
-          <path d="M5 12h14m-5-5 5 5-5 5" />
-        </symbol>
-        <symbol id="i-check" viewBox="0 0 24 24">
-          <path d="m5 12 4 4L19 6" />
-        </symbol>
-        <symbol id="i-sync" viewBox="0 0 24 24">
-          <path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4" />
-        </symbol>
-        <symbol id="i-store" viewBox="0 0 24 24">
-          <path
-            d="m4 8 2-5h12l2 5v3a3 3 0 0 1-5 2 3 3 0 0 1-6 0 3 3 0 0 1-5-2V8Zm1 6v7h14v-7M9 21v-6h6v6M4 8h16"
-          />
-        </symbol>
-        <symbol id="i-box" viewBox="0 0 24 24">
-          <path
-            d="m12 3 9 5v9l-9 5-9-5V8l9-5Zm0 9 9-4M12 12 3 8m9 4v10M7 6l9 5"
-          />
-        </symbol>
-        <symbol id="i-bolt" viewBox="0 0 24 24">
-          <path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z" />
-        </symbol>
-        <symbol id="i-grid" viewBox="0 0 24 24">
-          <rect x="3" y="3" width="7" height="7" rx="1" />
-          <rect x="14" y="3" width="7" height="7" rx="1" />
-          <rect x="3" y="14" width="7" height="7" rx="1" />
-          <rect x="14" y="14" width="7" height="7" rx="1" />
-        </symbol>
-        <symbol id="i-link" viewBox="0 0 24 24">
-          <path
-            d="m9 15 6-6m-8 4-2 2a4 4 0 0 0 6 6l4-4a4 4 0 0 0 0-6m2 0 2-2a4 4 0 0 0-6-6L9 7a4 4 0 0 0 0 6"
-          />
-        </symbol>
-        <symbol id="i-barcode" viewBox="0 0 24 24">
-          <path d="M3 5v14M6 5v14M10 5v14M13 5v14M16 5v14M21 5v14M18 5v14" />
-        </symbol>
-        <symbol id="i-location" viewBox="0 0 24 24">
-          <path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z" />
-          <circle cx="12" cy="10" r="2.5" />
-        </symbol>
-        <symbol id="i-chart" viewBox="0 0 24 24">
-          <path d="M3 3v18h18M7 15l4-5 4 3 6-8" />
-        </symbol>
-        <symbol id="i-sliders" viewBox="0 0 24 24">
-          <path d="M6 3v3m0 6v9m6-18v10m0 6v2m6-18v3m0 6v9" />
-          <circle cx="6" cy="9" r="3" />
-          <circle cx="12" cy="16" r="3" />
-          <circle cx="18" cy="9" r="3" />
-        </symbol>
-        <symbol id="i-clock" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 6v6l4 2" />
-        </symbol>
-        <symbol id="i-log" viewBox="0 0 24 24">
-          <rect x="5" y="3" width="14" height="18" rx="2" />
-          <path d="M9 7h6M9 12h6M9 17h4" />
-        </symbol>
-        <symbol id="i-shield" viewBox="0 0 24 24">
-          <path d="m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6l9-4Z" />
-          <path d="m8 11 3 3 5-5" />
-        </symbol>
-        <symbol id="i-mail" viewBox="0 0 24 24">
-          <rect x="3" y="5" width="18" height="14" rx="2" />
-          <path d="m3 6 9 7 9-7" />
-        </symbol>
-        <symbol id="i-menu" viewBox="0 0 24 24">
-          <path d="M4 6h16M4 12h16M4 18h16" />
-        </symbol>
-        <symbol id="i-close" viewBox="0 0 24 24">
-          <path d="m6 6 12 12M18 6 6 18" />
-        </symbol>
-        <symbol id="i-lock" viewBox="0 0 24 24">
-          <rect x="5" y="10" width="14" height="11" rx="2" />
-          <path d="M8 10V6a4 4 0 0 1 8 0v4" />
-        </symbol>
-        <symbol id="i-book" viewBox="0 0 24 24">
-          <path
-            d="M12 5v16M12 5C9 3 5 3 2 4v16c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Z"
-          />
-        </symbol>
-      </defs>
-    </svg>
-    <header class="site-header">
-      <div class="container nav-wrap">
-        <a class="brand" href="/" aria-label="StockBridge home"
-          ><img src="/logo.png" alt="" width="34" height="34" /><span
-            class="brand-name"
-            >Stock<span>Bridge</span></span
-          ></a
-        >
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-label="Open navigation"
-          aria-controls="primary-navigation"
-          aria-expanded="false"
-        >
-          <svg class="icon menu-icon" aria-hidden="true" focusable="false">
-            <use href="#i-menu"></use></svg
-          ><svg class="icon close-icon" aria-hidden="true" focusable="false">
-            <use href="#i-close"></use>
-          </svg>
-        </button>
-        <nav
-          class="nav-links"
-          id="primary-navigation"
-          aria-label="Main navigation"
-        >
-          <a href="/#how-it-works">How it works</a
-          ><a href="/#features">Features</a><a href="/#pricing">Pricing</a
-          ><a href="/guides/">Guides</a><a href="/#contact">Contact</a>
-          <a
-            class="button button-primary"
-            href="https://apps.shopify.com/stockbridge-2"
-            >Install on Shopify
-            <svg class="icon" aria-hidden="true" focusable="false">
-              <use href="#i-arrow"></use></svg
-          ></a>
-        </nav>
-      </div>
-    </header>
-    <main id="main">
-      <section class="page-hero">
-        <div class="container">
-          <div class="breadcrumbs" aria-label="Breadcrumb">
-            <a href="/">StockBridge</a><span aria-hidden="true">/</span
-            ><a href="/guides/">Guides</a><span aria-hidden="true">/</span
-            ><span>Expansion stores</span>
-          </div>
-          <span class="eyebrow">Use case · Expansion stores</span>
-          <h1>Expansion stores: share inventory across regional Shopify stores</h1>
-          <p>
-            Separate regional stores give you local prices, languages, and domains. Here is how to keep their stock matched when they share a warehouse.
-          </p>
-          <div class="article-meta">
-            <span>By Meridian Apps</span
-            ><span><time datetime="2026-12-11">December 11, 2026</time></span
-            ><span>6 min read</span>
-          </div>
-        </div>
-      </section>
-      <div class="container article-layout">
-        <aside class="article-toc" aria-label="On this page">
-          <strong>In this guide</strong>
-          <ul>
-            <li><a href="#markets-or-stores">Shopify Markets or separate stores?</a></li>
-            <li><a href="#shared-stock">When regional stores share stock</a></li>
-            <li><a href="#hub">Use a hub-and-spoke setup</a></li>
-            <li><a href="#locations">Locations and warehouses</a></li>
-            <li><a href="#setup">Setup checklist</a></li>
-          </ul>
-        </aside>
-        <article class="article-body">
-          <section aria-labelledby="markets-or-stores">
-            <h2 id="markets-or-stores">Shopify Markets or separate stores?</h2>
-            <p>
-              Shopify Markets lets one store sell to several countries with
-              local currencies, languages, and domains. Because it is still one
-              store, it uses one product catalog and one set of inventory
-              records. If Markets covers your needs, you do not need an
-              inventory sync app for that part of your business.
-            </p>
-            <p>
-              Some merchants still run separate expansion stores, for example
-              when each region needs its own catalog, apps, theme, team access,
-              or legal entity. Each of those stores keeps its own inventory.
-            </p>
-            <div class="article-table-wrap">
-              <table class="article-table">
-                <thead>
-                  <tr><th>Setup</th><th>Inventory</th></tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>One store with Shopify Markets</td>
-                    <td>One set of quantities. No cross-store sync needed.</td>
-                  </tr>
-                  <tr>
-                    <td>Separate stores, separate warehouses</td>
-                    <td>Each store counts its own stock. Usually no sync needed.</td>
-                  </tr>
-                  <tr>
-                    <td>Separate stores, shared warehouse</td>
-                    <td>
-                      The same units are sold in several stores. Quantities
-                      must be kept matched.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-          <section aria-labelledby="shared-stock">
-            <h2 id="shared-stock">When regional stores share stock</h2>
-            <p>
-              If your US and Canadian stores ship from one warehouse, a sale in
-              either store uses the same units. Without sync, each store keeps
-              showing its own old number, and the stores can promise the same
-              units to different customers.
-            </p>
-          </section>
-          <section aria-labelledby="hub">
-            <h2 id="hub">Use a hub-and-spoke setup</h2>
-            <p>
-              Pick the store where stock is received and counted as the source,
-              or hub. Connect each regional store to it as a destination. Each
-              connection has its own direction and rules, so a store that only
-              sells part of the catalog can map only those variants.
-            </p>
-            <p>
-              With StockBridge, only the source store subscribes. Destination
-              stores connect without a separate paid plan, which keeps costs
-              predictable as you add regions. Plan store limits and per-connection
-              SKU limits are listed on the
-              <a href="/#pricing">pricing section</a>.
-            </p>
-          </section>
-          <section aria-labelledby="locations">
-            <h2 id="locations">Locations and warehouses</h2>
-            <p>
-              If a store has more than one Shopify location, decide which
-              location in each store represents the shared warehouse. On the
-              Business plan, StockBridge supports multi-location mapping, so
-              you can map a specific source location to a specific destination
-              location instead of relying on a default.
-            </p>
-          </section>
-          <section aria-labelledby="setup">
-            <h2 id="setup">Setup checklist</h2>
-            <ol>
-              <li>
-                <strong>Confirm the stores really share stock.</strong> If not,
-                they may not need sync.
-              </li>
-              <li>
-                <strong>Choose the hub store</strong> and connect each regional
-                store to it.
-              </li>
-              <li>
-                <strong>Align SKUs or barcodes</strong> across regional
-                catalogs. See the
-                <a href="/guides/sku-barcode-matching/">SKU and barcode matching guide</a>.
-              </li>
-              <li>
-                <strong>Map locations</strong> so the shared warehouse is the
-                one being updated.
-              </li>
-              <li>
-                <strong>Add a buffer</strong> for regions with slow fulfillment
-                or frequent large orders.
-              </li>
-              <li>
-                <strong>Verify one real update</strong> in every connected
-                store and check the Activity Log.
-              </li>
-            </ol>
-          </section>
-          <div class="article-cta">
-            <h2>Connect the inventory that belongs together.</h2>
-            <p>
-              Start with a free plan, review your product matches, and choose
-              the sync setup that fits your stores.
-            </p>
-            <a
-              class="button button-lime"
-              href="https://apps.shopify.com/stockbridge-2"
-              >Install StockBridge
-              <svg class="icon" aria-hidden="true" focusable="false">
-                <use href="#i-arrow"></use></svg
-            ></a>
-          </div>
-        </article>
-      </div>
-      <section class="related-guides">
-        <div class="container">
-          <h2>Keep exploring</h2>
-          <div class="guide-grid">
-            <a
-              class="guide-card"
-              href="/guides/sync-inventory-between-shopify-stores/"
-              ><div class="guide-art" aria-hidden="true">
-                <span class="art-symbol"
-                  ><svg class="icon" aria-hidden="true" focusable="false">
-                    <use href="#i-sync"></use></svg
-                ></span>
-              </div>
-              <div class="guide-card-body">
-                <span>Getting started · 6 min read</span>
-                <h3>Connect your stores with a clear setup plan</h3>
-                <p>
-                  A practical setup checklist for stores, variants, sync
-                  direction, and the first inventory check.
-                </p>
-                <span class="text-link"
-                  >Read the guide
-                  <svg class="icon" aria-hidden="true" focusable="false">
-                    <use href="#i-arrow"></use></svg
-                ></span></div></a
-            ><a class="guide-card" href="/guides/available-vs-on-hand/"
-              ><div class="guide-art art-states" aria-hidden="true">
-                <span class="art-symbol"
-                  ><svg class="icon" aria-hidden="true" focusable="false">
-                    <use href="#i-box"></use></svg
-                ></span>
-              </div>
-              <div class="guide-card-body">
-                <span>Inventory basics · 5 min read</span>
-                <h3>Understand the quantity you are syncing</h3>
-                <p>
-                  Why sellable stock and physical stock can differ—and which
-                  quantity StockBridge currently syncs.
-                </p>
-                <span class="text-link"
-                  >Read the guide
-                  <svg class="icon" aria-hidden="true" focusable="false">
-                    <use href="#i-arrow"></use></svg
-                ></span></div
-            ></a>
-          </div>
-        </div>
-      </section>
-    </main>
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-top">
-          <div class="footer-brand">
-            <a class="brand" href="/"
-              ><img src="/logo.png" alt="" width="34" height="34" /><span
-                class="brand-name"
-                >Stock<span>Bridge</span></span
-              ></a
-            >
-            <p>
-              Inventory sync for Shopify merchants with more than one store.
-              Built by Meridian Apps.
-            </p>
-          </div>
-          <div class="footer-column">
-            <h2>Product</h2>
-            <ul>
-              <li><a href="/#features">Features</a></li>
-              <li><a href="/#how-it-works">How it works</a></li>
-              <li><a href="/#pricing">Plans &amp; pricing</a></li>
-              <li>
-                <a href="https://apps.shopify.com/stockbridge-2"
-                  >Shopify App Store</a
-                >
-              </li>
-            </ul>
-          </div>
-          <div class="footer-column">
-            <h2>Resources</h2>
-            <ul>
-              <li><a href="/guides/">Inventory sync guides</a></li>
-              <li>
-                <a href="/guides/sku-barcode-matching/"
-                  >SKU &amp; barcode matching</a
-                >
-              </li>
-              <li>
-                <a href="/guides/available-vs-on-hand/"
-                  >Available vs. On hand</a
-                >
-              </li>
-              <li><a href="/#faq">Frequently asked questions</a></li>
-            </ul>
-          </div>
-          <div class="footer-column">
-            <h2>Get in touch</h2>
-            <ul>
-              <li>
-                <a href="mailto:support@stockbridgeapp.com">Email support</a>
-              </li>
-              <li><a href="/#contact">Contact us</a></li>
-              <li><a href="/privacy">Privacy policy</a></li>
-              <li><a href="/terms">Terms of service</a></li>
-            </ul>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <span>© 2026 StockBridge. Indore, India.</span
-          ><span
-            >StockBridge is an independent app and is not affiliated with or
-            endorsed by Shopify Inc.</span
-          >
-        </div>
-      </div>
-    </footer>
-  </body>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify expansion stores: how to share inventory | StockBridge</title>
+<meta name="description" content="When Shopify Markets is enough, when you need a store per country, and how to share one warehouse between them.">
+<link rel="canonical" href="https://stockbridgeapp.com/guides/expansion-store-inventory-sync/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#121614">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article"><meta property="og:site_name" content="StockBridge"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Shopify expansion stores: how to share inventory | StockBridge"><meta property="og:description" content="When Shopify Markets is enough, when you need a store per country, and how to share one warehouse between them."><meta property="og:url" content="https://stockbridgeapp.com/guides/expansion-store-inventory-sync/">
+<meta property="og:image" content="https://stockbridgeapp.com/assets/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="StockBridge. Pay for one store, connect the rest free."><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem("sb-theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
+<link rel="stylesheet" href="/assets/main.css">
+<script src="/assets/main.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"StockBridge","item":"https://stockbridgeapp.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://stockbridgeapp.com/guides/"},{"@type":"ListItem","position":3,"name":"Expansion stores: one stock for every country","item":"https://stockbridgeapp.com/guides/expansion-store-inventory-sync/"}]},{"@type":"Article","headline":"Expansion stores: one stock for every country","description":"When Shopify Markets is enough, when you need a store per country, and how to share one warehouse between them.","url":"https://stockbridgeapp.com/guides/expansion-store-inventory-sync/","mainEntityOfPage":"https://stockbridgeapp.com/guides/expansion-store-inventory-sync/","datePublished":"2026-12-11","dateModified":"2026-12-23","author":{"@type":"Organization","@id":"https://stockbridgeapp.com/#company","name":"StockBridge","legalName":"Meridian Apps","url":"https://stockbridgeapp.com/","logo":"https://stockbridgeapp.com/logo.png","email":"support@stockbridgeapp.com","sameAs":["https://apps.shopify.com/stockbridge-2"]},"publisher":{"@type":"Organization","@id":"https://stockbridgeapp.com/#company","name":"StockBridge","legalName":"Meridian Apps","url":"https://stockbridgeapp.com/","logo":"https://stockbridgeapp.com/logo.png","email":"support@stockbridgeapp.com","sameAs":["https://apps.shopify.com/stockbridge-2"]},"image":"https://stockbridgeapp.com/assets/share.png","inLanguage":"en"}]}</script>
+</head>
+<body class="plain">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo.png" alt="" width="34" height="34"><span>Stock<i>Bridge</i></span></a>
+    <nav id="nav" aria-label="Main">
+      <a href="/#product">Features</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/docs/">Docs</a>
+      <a href="/guides/" aria-current="page">Guides</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <div class="mode" role="group" aria-label="Colours of the page"><button type="button" data-mode="light" aria-label="Light"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.400"/><path d="M10 2.200v2M10 15.800v2M2.200 10h2M15.800 10h2M4.500 4.500l1.400 1.400M14.100 14.100l1.400 1.400M4.500 15.500l1.400-1.400M14.100 5.900l1.400-1.400"/></svg><span>Light</span></button><button type="button" data-mode="dark" aria-label="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.600 11.900A7 7 0 0 1 8.100 3.400a7 7 0 1 0 8.500 8.500z"/></svg><span>Dark</span></button></div>
+    <a class="btn" href="https://apps.shopify.com/stockbridge-2?utm_source=stockbridgeapp.com&amp;utm_medium=website&amp;utm_campaign=guides_expansion-store-inventory-sync">Install<span class="long">&nbsp;on Shopify</span></a>
+    <button class="icon-btn menu" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h14M3 13.5h14"/></svg></button>
+  </div>
+</header>
+<main id="main">
+<div class="wrap read guide-page"><article><p class="trail"><a href="/guides/">Guides</a></p><h1>Expansion stores: one stock for every country</h1><p class="intro">When Shopify Markets is enough, when you need a store per country, and how to share one warehouse between them.</p><p class="by">By the StockBridge team. Updated <time datetime="2026-12-23">December 23, 2026</time>.</p>
+<p>An expansion store is a second Shopify store of the same brand, usually for another country. It gives you a local domain, catalog and team. It doesn&#39;t give you shared stock: Shopify&#39;s help pages say that <a href="https://help.shopify.com/en/manual/organization-settings/expansion-stores">products and inventory aren&#39;t synced between these stores</a>.</p>
+<h2 id="first-do-you-need-it">First: do you need it?</h2>
+<p>Shopify Markets sells to several countries from one store, with local currencies, languages and domains. It is still one store, so there is one stock and nothing to sync.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Your setup</th>
+<th>Stock</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>One store with Markets</td>
+<td>One stock. No sync needed.</td>
+</tr>
+<tr>
+<td>Several stores, each with its own warehouse</td>
+<td>Each counts its own. No sync needed.</td>
+</tr>
+<tr>
+<td>Several stores, <strong>one warehouse</strong></td>
+<td>The same boxes are sold in every store. Sync needed.</td>
+</tr>
+<tr>
+<td>Several stores, some share a warehouse</td>
+<td>Sync only those locations.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="one-main-store-the-others-around-it">One main store, the others around it</h2>
+<p>Connect every country store to the store of the country where the warehouse is. When the UK store sells, the main store goes down and passes it on to Canada and the EU.</p>
+<p>You can have a main store and 3 more with Growth, or 9 more with Business. Only the main store has a plan. Shopify Plus includes nine expansion stores, so Business covers a full set.</p>
+<h2 id="prices-stay-local">Prices stay local</h2>
+<p>StockBridge copies stock and nothing else. Prices, titles, languages and photos of each store stay as they are.</p>
+<h2 id="pair-the-right-locations">Pair the right locations</h2>
+<p>Say the US store has the locations <em>New Jersey</em> and <em>Returns</em>, and the Canadian store has <em>US warehouse</em> and <em>Toronto shop</em>. Pair <em>New Jersey</em> with <em>US warehouse</em>. The shop in Toronto keeps its own stock. <a href="/docs/pair-locations/">How to pair locations</a></p>
+<h2 id="different-skus-in-each-country">Different SKUs in each country</h2>
+<p>It happens when stores were built by different teams. The barcode is usually the same, because it&#39;s printed on the product. StockBridge looks at the SKU first and then at the barcode.</p>
+<h2 id="before-a-sale-day">Before a sale day</h2>
+<ul>
+<li>Raise the buffer in countries with long delivery times.</li>
+<li>Don&#39;t start a new connection in the week before.</li>
+<li>Decide who looks at <strong>Needs review</strong> and in which time zone.</li>
+</ul>
+<p><a href="/docs/set-up-two-stores/">Set up your first two stores</a>, then <a href="/docs/connect-a-third-store/">add the third</a>.</p>
+<aside class="try"><div><h2>Pay for one store. Connect the rest free.</h2><p>Match your products, look at the new numbers, then go live. Up to 50 products on the free plan.</p></div><a class="btn big" href="https://apps.shopify.com/stockbridge-2?utm_source=stockbridgeapp.com&amp;utm_medium=website&amp;utm_campaign=guides_expansion-store-inventory-sync">Install on Shopify</a></aside></article><nav class="toc" aria-label="On this page"><h2>On this page</h2><a href="#first-do-you-need-it">First: do you need it?</a><a href="#one-main-store-the-others-around-it">One main store, the others around it</a><a href="#prices-stay-local">Prices stay local</a><a href="#pair-the-right-locations">Pair the right locations</a><a href="#different-skus-in-each-country">Different SKUs in each country</a><a href="#before-a-sale-day">Before a sale day</a></nav></div>
+<section class="guides"><div class="wrap"><h2>More guides</h2><div class="three"><a class="guide" href="/guides/sku-barcode-matching/"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M18 5v14M20.500 5v14"/></svg></span><h3>SKU and barcode matching between two stores</h3><p>How to tell two systems that a product is the same one, and how to clean up SKUs before you sync.</p></a><a class="guide" href="/guides/available-vs-on-hand/"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg></span><h3>Available or On hand: which stock number counts?</h3><p>Shopify shows several numbers for one product. What each one means, which one is synced, and why two stores can differ.</p></a><a class="guide" href="/guides/sync-inventory-between-shopify-stores/"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.500 1.500L11 5M4 14h3l1.500 1.500L11 12M14 7h6M14 14h6"/></svg></span><h3>How to sync inventory between Shopify stores</h3><p>A checklist for two or more stores: SKUs, main store, direction, locations and the first check.</p></a></div></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand">
+      <a class="brand" href="/"><img src="/logo.png" alt="" width="34" height="34"><span>Stock<i>Bridge</i></span></a>
+      <p>Inventory sync for merchants with more than one Shopify store. Made by Meridian Apps in Indore, India.</p>
+    </div>
+    <nav aria-label="Product"><h2>Product</h2><a href="/#product">Features</a><a href="/pricing/">Pricing</a><a href="https://apps.shopify.com/stockbridge-2?utm_source=stockbridgeapp.com&amp;utm_medium=website&amp;utm_campaign=guides_expansion-store-inventory-sync">Shopify App Store</a></nav>
+    <nav aria-label="Learn"><h2>Learn</h2><a href="/docs/">Documentation</a><a href="/guides/">Guides</a><a href="/guides/shopify-inventory-sync-apps-compared/">Compare apps</a><a href="/#questions">Questions</a></nav>
+    <nav aria-label="Company"><h2>Company</h2><a href="mailto:support@stockbridgeapp.com">support@stockbridgeapp.com</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms of service</a></nav>
+    <p class="legal">© 2026 StockBridge. An independent app, not affiliated with or endorsed by Shopify Inc.</p>
+  </div>
+</footer>
+</body>
 </html>
