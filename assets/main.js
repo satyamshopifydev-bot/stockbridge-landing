@@ -9,47 +9,64 @@ menu?.addEventListener("click", () => showMenu(!nav.classList.contains("open")))
 nav?.addEventListener("click", (e) => e.target.closest("a") && showMenu(false));
 document.addEventListener("keydown", (e) => e.key === "Escape" && nav && showMenu(false));
 
+// Light or dark. Without a choice the site follows the device.
+$("[data-theme-btn]")?.addEventListener("click", () => {
+  const root = document.documentElement, dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("sb-theme", root.dataset.theme); } catch { /* private window: the choice lasts for this page */ }
+});
+
 // The example in the hero. It runs in the browser only and never talks to a store.
-const scene = $("[data-scene]");
-if (scene) {
-  const KEEP = 5, tag = $("[data-tag]", scene), still = matchMedia("(prefers-reduced-motion: reduce)");
-  let stock = 42, keep = 0, run = 0;
-  const wholesale = () => Math.max(0, stock - keep);
-  const show = (id, value) => {
-    const out = $(`[data-qty=${id}]`, scene), shop = $(`[data-shop=${id}]`, scene);
-    if (out.value === String(value)) return;
-    out.value = value; shop.classList.remove("hit"); void shop.offsetWidth; shop.classList.add("hit");
+const demo = $("[data-demo]");
+if (demo) {
+  const NAMES = ["harbor-retail", "harbor-wholesale", "harbor-uk"], still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const svg = $(".arcs svg", demo), feed = $("[data-feed]", demo), play = $("[data-play]", demo), rows = $$("[data-row]", demo);
+  let auto = !still, seen = false, turn = 0, spots = [];
+  const el = (tag, at) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+  // All arches keep the same shape; on low screens they get flatter together.
+  const arc = (a, b) => { const h = svg.clientHeight - 6, scale = Math.min(1.02, (h - 4) / (spots[2] - spots[0])), up = h - Math.abs(spots[a] - spots[b]) * scale * 1.32; return `M${spots[a]} ${h}C${spots[a]} ${up} ${spots[b]} ${up} ${spots[b]} ${h}`; };
+  // One arch between every two stores, above their columns.
+  const draw = () => {
+    const left = svg.getBoundingClientRect().left;
+    spots = $$("[data-store]", demo).map((th) => { const r = th.getBoundingClientRect(); return Math.round(r.left - left + r.width / 2); });
+    svg.replaceChildren(...[[0, 1], [1, 2], [0, 2]].map(([a, b]) => el("path", { d: arc(a, b) })), ...spots.map((x) => el("circle", { cx: x, cy: svg.clientHeight - 6, r: 5 })));
   };
-  const say = (text) => { $("[data-say]", scene).textContent = text; };
-  const draw = () => { show("a", stock); show("b", wholesale()); $("[data-sell=a]", scene).disabled = stock === 0; $("[data-sell=b]", scene).disabled = wholesale() === 0; };
-  // The number crosses the bridge from one shop to the other.
-  const cross = (text, toRight, done) => {
-    const mine = ++run;
-    if (still.matches) return done();
-    $("[data-tag-text]", scene).textContent = text;
-    let start;
-    const step = (now) => {
-      if (mine !== run) return;
-      start ??= now;
-      const t = Math.min(1, (now - start) / 750), x = 30 + 460 * (toRight ? t : 1 - t);
-      tag.setAttribute("transform", `translate(${x} 128)`); tag.setAttribute("opacity", t < 1 ? 1 : 0);
-      if (t < 1) requestAnimationFrame(step); else done();
-    };
-    requestAnimationFrame(step);
+  new ResizeObserver(draw).observe(svg);
+  const flash = (node, name, ms) => { node.classList.add(name); setTimeout(() => node.classList.remove(name), ms); };
+  const sell = (row, store) => {
+    const cells = $$("[data-cell]", row), pill = $(".pill", row), left = Number(cells[store].textContent) - 1;
+    if (left < 0) return;
+    cells[store].textContent = left; flash(cells[store], "sold", 900); flash($$("circle", svg)[store], "on", 1000);
+    pill.textContent = "Syncing"; pill.className = "pill"; row.dataset.busy = Number(row.dataset.busy ?? 0) + 1;
+    const others = [0, 1, 2].filter((i) => i !== store);
+    if (!still) others.forEach((i) => {
+      const run = el("path", { d: arc(store, i), class: "run" }); svg.append(run);
+      const long = run.getTotalLength(); run.setAttribute("stroke-dasharray", `44 ${long}`);
+      run.animate([{ strokeDashoffset: 44 }, { strokeDashoffset: -long }], { duration: 750, easing: "ease-in-out" }).onfinish = () => run.remove();
+    });
+    setTimeout(() => {
+      others.forEach((i) => { cells[i].textContent = Number(cells[i].textContent) - 1; flash(cells[i], "got", 1100); flash($$("circle", svg)[i], "on", 900); });
+      row.dataset.busy -= 1;
+      if (row.dataset.busy === "0") { pill.textContent = "In sync"; pill.className = "pill ok"; }
+      const li = document.createElement("li"), b = document.createElement("b"), small = document.createElement("small");
+      b.textContent = NAMES[store]; small.textContent = "Copied to 2 stores"; li.className = "new";
+      li.append(b, ` sold 1 ${$("b", row).textContent}`, small); feed.prepend(li);
+      while (feed.children.length > 5) feed.lastChild.remove();
+    }, still ? 0 : 720);
   };
-  const counts = () => (keep ? `Retail has ${stock}, wholesale shows ${wholesale()}.` : `Both stores show ${stock}.`);
-  $$("[data-sell]", scene).forEach((button) => button.addEventListener("click", () => {
-    const retail = button.dataset.sell === "a";
-    stock -= 1; show(retail ? "a" : "b", retail ? stock : wholesale());
-    say(`${retail ? "Retail" : "Wholesale"} sold one.`);
-    cross("−1", retail, () => { draw(); say(`${retail ? "Retail" : "Wholesale"} sold one. ${counts()}`); });
-  }));
-  $("[data-receive]", scene).addEventListener("click", () => {
-    stock += 10; show("a", stock); say("Retail received 10.");
-    cross("+10", true, () => { draw(); say(`Retail received 10. ${counts()} In the app, a higher number waits 2 minutes.`); });
-  });
-  $("[data-buffer]", scene).addEventListener("change", (e) => { run += 1; tag.setAttribute("opacity", 0); keep = e.target.checked ? KEEP : 0; draw(); say(counts()); });
+  const setAuto = (on) => { auto = on; play.textContent = on ? "Pause example" : "Play example"; play.setAttribute("aria-pressed", String(on)); };
+  demo.addEventListener("click", (e) => { const cell = e.target.closest("[data-cell]"); if (cell) { setAuto(false); sell(cell.closest("[data-row]"), Number(cell.dataset.cell)); } });
+  play.addEventListener("click", () => setAuto(!auto)); setAuto(auto);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.3 }).observe(demo);
+  const ORDER = [[0, 0], [2, 1], [1, 2], [3, 0], [0, 1], [2, 2]];
+  setInterval(() => { if (!auto || !seen || document.hidden) return; const [r, s] = ORDER[turn++ % ORDER.length]; if (Number($("[data-cell]", rows[r]).textContent) > 3) sell(rows[r], s); }, 2600);
 }
+
+// "It asks": choose one of the two numbers.
+$$("[data-pick]").forEach((button) => button.addEventListener("click", () => {
+  $$("[data-pick]").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+  $("[data-ask-say]").textContent = `Both stores will show ${button.dataset.pick}.`;
+}));
 
 // Setup steps: each button shows its screen.
 const walk = $("[data-walk]");
@@ -61,8 +78,23 @@ if (walk) {
   }));
 }
 
-// Monthly or yearly prices.
-$$("[name=period]").forEach((input) => input.addEventListener("change", () => $$("[data-plans] [data-m]").forEach((el) => { el.textContent = el.dataset[input.value]; })));
+// Pricing: the slider and the store count mark the first plan that is large enough.
+const picker = $("[data-picker]");
+if (picker) {
+  const STEPS = [50, 250, 500, 1000, 2500, 5000, 10000, 25000, Infinity], num = (n) => n.toLocaleString("en-US");
+  const update = () => {
+    const products = STEPS[Number($("#p-products").value)], stores = Number($("[name=stores]:checked", picker).value), period = $("[name=period]:checked", picker).value;
+    const text = products === Infinity ? "More than 25,000" : num(products);
+    $("[data-products]").value = text; $("#p-products").setAttribute("aria-valuetext", text);
+    $$("[data-plans] [data-m]").forEach((el) => { el.textContent = el.dataset[period]; });
+    const plans = $$("[data-plan]"), big = (p) => Number(p.dataset.max) >= products && Number(p.dataset.stores) >= stores, fit = plans.find(big);
+    plans.forEach((p) => { p.classList.toggle("fits", p === fit); p.classList.toggle("small", !big(p)); });
+    const say = $("[data-fit]");
+    if (fit) say.textContent = `${$("h3", fit).textContent} fits: up to ${num(Number(fit.dataset.max))} products in ${fit.dataset.stores} stores.`;
+    else { const a = document.createElement("a"); a.href = "#contact"; a.textContent = "Tell us about your stores"; say.replaceChildren("This needs a plan made for you. ", a, "."); }
+  };
+  picker.addEventListener("input", update); picker.addEventListener("submit", (e) => e.preventDefault()); update();
+}
 
 // Docs search: every word has to occur; a match in the title comes first.
 const find = $("[data-find]"), hits = $("[data-hits]");

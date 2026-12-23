@@ -19,12 +19,13 @@ function page({ title, description, path, body, plain = false }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${SITE}${path}">
-<meta name="theme-color" content="${plain ? "#ffffff" : "#d6f28c"}">
-<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="StockBridge">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${SITE}${path}"><meta property="og:image" content="${SITE}/assets/stockbridge-social.png">
-<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{const t=localStorage.getItem("sb-theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="stylesheet" href="/assets/main.css">
 <script src="/assets/main.js" defer></script>
 </head>
@@ -65,7 +66,7 @@ flat.forEach((d, i) => {
 ${d.html}<p class="next">${next ? `<span>Next: <a class="link" href="${next.href}">${next.title}</a></span>` : ""}<span>Something unclear? <a class="link" href="mailto:support@stockbridgeapp.com">Write to us</a></span></p></article>
 <nav class="toc" aria-label="On this page"><h2>On this page</h2>${d.toc.map(([at, t]) => `<a href="#${at}">${t}</a>`).join("")}</nav></div>` }));
 });
-save("/docs/", page({ title: "StockBridge documentation", description: "How to connect Shopify stores, match products, and keep stock correct with StockBridge.", path: "/docs/", body: `<section class="docs-top"><div class="wrap"><h1>How can we help?</h1>
+save("/docs/", page({ title: "StockBridge documentation", description: "How to connect Shopify stores, match products, and keep stock correct with StockBridge.", path: "/docs/", body: `<section class="docs-top"><div class="wrap"><h1>Documentation</h1><p class="lead">How to connect stores, match products and keep stock correct.</p>
 <label class="find">Search the documentation<input type="search" data-find placeholder="For example: same SKU, locations, undo" autocomplete="off"></label><ul class="hits" data-hits hidden></ul></div></section>
 <section class="shelves"><div class="wrap">${order.map((g) => `<div class="shelf"><div><h2>${g.title}</h2><p>${g.about}</p></div><ul>${g.docs.map((id) => `<li><a href="${docs[id].href}">${docs[id].title}</a></li>`).join("")}${(g.later ?? []).map((t) => `<li><span class="later">${t}</span></li>`).join("")}</ul></div>`).join("")}</div></section>
 <script type="application/json" id="docs-list">${JSON.stringify(flat.map(({ title, about, href, text, words }) => ({ title, about, href, text: `${words} ${text}`.replace(/[#*|>`\n]+/g, " ") }))).replace(/</g, "\\u003c")}</script>` }));
