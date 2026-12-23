@@ -4,27 +4,44 @@ description: Keep stock the same in all your Shopify stores. Match products by S
 path: /
 -->
 <section class="hero">
-  <div class="wrap">
+  <svg width="0" height="0" class="defs" aria-hidden="true"><defs><linearGradient id="mb" x1="0" x2="1"><stop offset="0" stop-color="#e8835c"/><stop offset=".55" stop-color="#d9663f"/><stop offset="1" stop-color="#b34a28"/></linearGradient><linearGradient id="mh" x1="0" x2="1"><stop offset="0" stop-color="#b34a28"/><stop offset="1" stop-color="#d9663f"/></linearGradient></defs></svg>
+  <div class="wrap head">
     <h1>Inventory sync for all your Shopify stores</h1>
     <p class="lead">Sell something in one store and the others follow within seconds. You see every change before sync starts.</p>
     <p class="promise"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.500l4 4 8-9"/></svg><span>Pay for one store. <a href="#one-plan">Every store you connect is free.</a></span></p>
     <p class="actions"><a class="btn big" href="https://apps.shopify.com/stockbridge-2">Install on Shopify</a><a class="btn big quiet" href="/docs/set-up-two-stores/">Read the setup guide</a></p>
   </div>
   <div class="wrap">
-    <div class="app" data-demo>
-      <div class="arcs" aria-hidden="true"><svg></svg></div>
-      <div class="app-main">
-        <table>
-          <thead><tr><th>Product</th><th class="state">Status</th><th data-store="0"><span class="long">harbor-retail</span><span class="short">Retail</span></th><th data-store="1"><span class="long">harbor-wholesale</span><span class="short">Wholesale</span></th><th data-store="2"><span class="long">harbor-uk</span><span class="short">UK</span></th></tr></thead>
-          <tbody><tr data-row><th scope="row"><span class="thumb"><svg viewBox="0 0 32 32"><path d="M22 11h2.4a4 4 0 0 1 0 8H22"/><path d="M8 8h14v11a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z"/></svg></span><span><b>Stoneware Mug</b><small>MUG-SAGE</small></span></th><td class="state"><span class="pill ok">In sync</span></td><td><button type="button" data-cell="0" aria-label="Sell one Stoneware Mug in harbor-retail">42</button></td><td><button type="button" data-cell="1" aria-label="Sell one Stoneware Mug in harbor-wholesale">42</button></td><td><button type="button" data-cell="2" aria-label="Sell one Stoneware Mug in harbor-uk">42</button></td></tr><tr data-row><th scope="row"><span class="thumb"><svg viewBox="0 0 32 32"><path d="M12 7c0 4 8 4 8 0M12 7v5l-4 4v9h16v-9l-4-4V7"/><path d="M12.500 18h7v4h-7z"/></svg></span><span><b>Linen Apron</b><small>APR-NAT</small></span></th><td class="state"><span class="pill ok">In sync</span></td><td><button type="button" data-cell="0" aria-label="Sell one Linen Apron in harbor-retail">18</button></td><td><button type="button" data-cell="1" aria-label="Sell one Linen Apron in harbor-wholesale">18</button></td><td><button type="button" data-cell="2" aria-label="Sell one Linen Apron in harbor-uk">18</button></td></tr><tr data-row><th scope="row"><span class="thumb"><svg viewBox="0 0 32 32"><path d="M7 9h18v12H7zM7 13h18M7 17h18M9.500 21v3M14 21v3M18.500 21v3M23 21v3"/></svg></span><span><b>Wool Blanket</b><small>BLK-GRY</small></span></th><td class="state"><span class="pill ok">In sync</span></td><td><button type="button" data-cell="0" aria-label="Sell one Wool Blanket in harbor-retail">27</button></td><td><button type="button" data-cell="1" aria-label="Sell one Wool Blanket in harbor-wholesale">27</button></td><td><button type="button" data-cell="2" aria-label="Sell one Wool Blanket in harbor-uk">27</button></td></tr><tr data-row><th scope="row"><span class="thumb"><svg viewBox="0 0 32 32"><path d="M6 14h20l-2.500 8h-15zM11 14v-3h10v3"/></svg></span><span><b>Oak Tray</b><small>TRY-OAK</small></span></th><td class="state"><span class="pill ok">In sync</span></td><td><button type="button" data-cell="0" aria-label="Sell one Oak Tray in harbor-retail">11</button></td><td><button type="button" data-cell="1" aria-label="Sell one Oak Tray in harbor-wholesale">11</button></td><td><button type="button" data-cell="2" aria-label="Sell one Oak Tray in harbor-uk">11</button></td></tr></tbody>
-        </table>
-        <div class="feed">
-          <h2>Activity</h2>
-          <ol data-feed aria-live="off"><li><b>harbor-uk</b> sold 1 Oak Tray<small>Copied to 2 stores</small></li><li><b>harbor-retail</b> received 12 Wool Blanket<small>Copied to 2 stores after 2 minutes</small></li></ol>
-        </div>
-      </div>
-      <div class="app-foot"><p>An example with three stores. Click a number to sell one.</p><button class="btn quiet" type="button" data-play aria-pressed="true">Pause example</button></div>
+    <div class="scene" data-scene>
+      <svg class="beams" aria-hidden="true"></svg>
+      <article class="store" data-store="0">
+          <p class="url"><b>Retail store</b><span>harborgoods.com</span></p>
+          <div class="pic"><svg class="mug" viewBox="0 0 120 96" aria-hidden="true"><ellipse cx="54" cy="86" rx="38" ry="5" fill="#000" opacity=".16"/><path d="M82 34h8a15 15 0 0 1 0 30h-9" fill="none" stroke="url(#mh)" stroke-width="8.500"/><path d="M22 18h64v46a20 20 0 0 1-20 20H42a20 20 0 0 1-20-20z" fill="url(#mb)"/><path d="M22 18h64v15c-9 7-17-3-27 2s-22 7-37 0z" fill="#fff6ea"/><ellipse cx="54" cy="18" rx="32" ry="6.500" fill="#fffaf2"/><ellipse cx="54" cy="18.600" rx="26.500" ry="4.300" fill="#5a3526"/><path d="M31 42v22a11 11 0 0 0 5 9" fill="none" stroke="#fff" stroke-width="3.400" stroke-linecap="round" opacity=".35"/></svg></div>
+          <div class="info"><p><b>Stoneware Mug</b><span>$24</span></p><p class="have"><span class="roll" data-num>42</span> in stock</p><button type="button" data-buy aria-label="Buy a mug in the Retail store">Buy</button></div>
+          <p class="toast" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.500l4 4 8-9"/></svg><span>New order</span></p>
+        </article>
+      <article class="store" data-store="1">
+          <p class="url"><b>Wholesale store</b><span>trade.harborgoods.com</span></p>
+          <div class="pic"><svg class="mug" viewBox="0 0 120 96" aria-hidden="true"><ellipse cx="54" cy="86" rx="38" ry="5" fill="#000" opacity=".16"/><path d="M82 34h8a15 15 0 0 1 0 30h-9" fill="none" stroke="url(#mh)" stroke-width="8.500"/><path d="M22 18h64v46a20 20 0 0 1-20 20H42a20 20 0 0 1-20-20z" fill="url(#mb)"/><path d="M22 18h64v15c-9 7-17-3-27 2s-22 7-37 0z" fill="#fff6ea"/><ellipse cx="54" cy="18" rx="32" ry="6.500" fill="#fffaf2"/><ellipse cx="54" cy="18.600" rx="26.500" ry="4.300" fill="#5a3526"/><path d="M31 42v22a11 11 0 0 0 5 9" fill="none" stroke="#fff" stroke-width="3.400" stroke-linecap="round" opacity=".35"/></svg></div>
+          <div class="info"><p><b>Stoneware Mug</b><span>$13</span></p><p class="have"><span class="roll" data-num>42</span> in stock</p><button type="button" data-buy aria-label="Buy a mug in the Wholesale store">Buy</button></div>
+          <p class="toast" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.500l4 4 8-9"/></svg><span>New order</span></p>
+        </article>
+      <div class="hub" data-hub><img src="/assets/logo.svg" alt="" width="84" height="84"><p role="status" data-say>4 stores in sync</p></div>
+      <article class="store" data-store="2">
+          <p class="url"><b>UK store</b><span>harborgoods.co.uk</span></p>
+          <div class="pic"><svg class="mug" viewBox="0 0 120 96" aria-hidden="true"><ellipse cx="54" cy="86" rx="38" ry="5" fill="#000" opacity=".16"/><path d="M82 34h8a15 15 0 0 1 0 30h-9" fill="none" stroke="url(#mh)" stroke-width="8.500"/><path d="M22 18h64v46a20 20 0 0 1-20 20H42a20 20 0 0 1-20-20z" fill="url(#mb)"/><path d="M22 18h64v15c-9 7-17-3-27 2s-22 7-37 0z" fill="#fff6ea"/><ellipse cx="54" cy="18" rx="32" ry="6.500" fill="#fffaf2"/><ellipse cx="54" cy="18.600" rx="26.500" ry="4.300" fill="#5a3526"/><path d="M31 42v22a11 11 0 0 0 5 9" fill="none" stroke="#fff" stroke-width="3.400" stroke-linecap="round" opacity=".35"/></svg></div>
+          <div class="info"><p><b>Stoneware Mug</b><span>£19</span></p><p class="have"><span class="roll" data-num>42</span> in stock</p><button type="button" data-buy aria-label="Buy a mug in the UK store">Buy</button></div>
+          <p class="toast" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.500l4 4 8-9"/></svg><span>New order</span></p>
+        </article>
+      <article class="store" data-store="3">
+          <p class="url"><b>Canada store</b><span>harborgoods.ca</span></p>
+          <div class="pic"><svg class="mug" viewBox="0 0 120 96" aria-hidden="true"><ellipse cx="54" cy="86" rx="38" ry="5" fill="#000" opacity=".16"/><path d="M82 34h8a15 15 0 0 1 0 30h-9" fill="none" stroke="url(#mh)" stroke-width="8.500"/><path d="M22 18h64v46a20 20 0 0 1-20 20H42a20 20 0 0 1-20-20z" fill="url(#mb)"/><path d="M22 18h64v15c-9 7-17-3-27 2s-22 7-37 0z" fill="#fff6ea"/><ellipse cx="54" cy="18" rx="32" ry="6.500" fill="#fffaf2"/><ellipse cx="54" cy="18.600" rx="26.500" ry="4.300" fill="#5a3526"/><path d="M31 42v22a11 11 0 0 0 5 9" fill="none" stroke="#fff" stroke-width="3.400" stroke-linecap="round" opacity=".35"/></svg></div>
+          <div class="info"><p><b>Stoneware Mug</b><span>C$32</span></p><p class="have"><span class="roll" data-num>42</span> in stock</p><button type="button" data-buy aria-label="Buy a mug in the Canada store">Buy</button></div>
+          <p class="toast" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.500l4 4 8-9"/></svg><span>New order</span></p>
+        </article>
+      <svg class="hand" data-hand viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8.500-6.300 1.400L9.500 19z"/></svg>
     </div>
+    <p class="under"><span>A working example. Press Buy in any store.</span><button class="btn quiet" type="button" data-play>Pause</button></p>
   </div>
 </section>
 
@@ -67,7 +84,7 @@ path: /
       </article>
       <article>
         <div><h3>It stops before a mistake spreads</h3><p>When a bad import sets many products to 0, sync pauses. The other stores keep their stock.</p></div>
-        <div class="ui stop" data-once><p><span class="pill warn">Paused</span> 14% of products would drop to 0</p><div class="bar"><i style="width:14%"></i><span style="left:10%">Limit 10%</span></div></div>
+        <div class="ui stop" data-once><p><span class="pill warn">Paused</span><span class="pill ok live">Syncing</span> <span class="said-stop">6 of 48 products dropped to 0</span></p><div class="shelfs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i data-z style=--n:0></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i data-z style=--n:1></i><i></i><i></i><i></i><i data-z style=--n:2></i><i></i><i></i><i></i><i></i><i></i><i></i><i data-z style=--n:3></i><i></i><i></i><i></i><i></i><i></i><i data-z style=--n:4></i><i></i><i></i><i></i><i></i><i data-z style=--n:5></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
       </article>
       <article class="wide2 flip">
         <div><h3>Undo for 90 days</h3><p>The stock of your stores is saved before every big change. Download it, or put the old numbers back with a preview.</p></div>
