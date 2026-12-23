@@ -34,12 +34,12 @@ path: /
     <div class="bento">
       <article class="wide2">
         <div><h3>See the new numbers first</h3><p>Before sync starts you get the old and the new stock of every product. Choose which store is right, make exceptions by vendor, tag or SKU, then go live.</p></div>
-        <div class="ui">
+        <div class="ui" data-once>
           <table class="mini"><thead><tr><th>Product</th><th>Now</th><th>After</th><th></th></tr></thead><tbody>
-            <tr><th>Stoneware Mug</th><td>38 / 42</td><td><b>42 / 42</b></td><td><span class="pill ok">Will update</span></td></tr>
-            <tr><th>Linen Apron</th><td>-999 / 0</td><td><b>0 / 0</b></td><td><span class="pill ok">Will update</span></td></tr>
-            <tr><th>Glass Carafe</th><td>6 / 6</td><td>6 / 6</td><td><span class="pill">No change</span></td></tr>
-            <tr><th>Oak Tray</th><td>-3 / 11</td><td>-3 / 11</td><td><span class="pill warn">Needs review</span></td></tr>
+            <tr style="--i:0"><th>Stoneware Mug</th><td>38 / 42</td><td><b>42 / 42</b></td><td><span class="pill ok">Will update</span></td></tr>
+            <tr style="--i:1"><th>Linen Apron</th><td>-999 / 0</td><td><b>0 / 0</b></td><td><span class="pill ok">Will update</span></td></tr>
+            <tr style="--i:2"><th>Glass Carafe</th><td>6 / 6</td><td>6 / 6</td><td><span class="pill">No change</span></td></tr>
+            <tr style="--i:3"><th>Oak Tray</th><td>-3 / 11</td><td>-3 / 11</td><td><span class="pill warn">Needs review</span></td></tr>
           </tbody></table>
         </div>
       </article>
@@ -49,7 +49,7 @@ path: /
       </article>
       <article>
         <div><h3>It stops before a mistake spreads</h3><p>When a bad import sets many products to 0, sync pauses. The other stores keep their stock.</p></div>
-        <div class="ui stop"><p><span class="pill warn">Paused</span> 14% of products would drop to 0</p><div class="bar"><i style="width:14%"></i><span style="left:10%">Limit 10%</span></div></div>
+        <div class="ui stop" data-once><p><span class="pill warn">Paused</span> 14% of products would drop to 0</p><div class="bar"><i style="width:14%"></i><span style="left:10%">Limit 10%</span></div></div>
       </article>
       <article class="wide2 flip">
         <div><h3>Undo for 90 days</h3><p>The stock of your stores is saved before every big change. Download it, or put the old numbers back with a preview.</p></div>

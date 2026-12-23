@@ -12,8 +12,9 @@ document.addEventListener("keydown", (e) => e.key === "Escape" && nav && showMen
 // Light or dark. Without a choice the site follows the device.
 $("[data-theme-btn]")?.addEventListener("click", () => {
   const root = document.documentElement, dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-  root.dataset.theme = dark ? "light" : "dark";
-  try { localStorage.setItem("sb-theme", root.dataset.theme); } catch { /* private window: the choice lasts for this page */ }
+  const change = () => { root.dataset.theme = dark ? "light" : "dark"; };
+  if (document.startViewTransition) document.startViewTransition(change); else change();
+  try { localStorage.setItem("sb-theme", dark ? "light" : "dark"); } catch { /* private window: the choice lasts for this page */ }
 });
 
 // The example in the hero. It runs in the browser only and never talks to a store.
@@ -29,7 +30,7 @@ if (demo) {
   const draw = () => {
     const left = svg.getBoundingClientRect().left;
     spots = $$("[data-store]", demo).map((th) => { const r = th.getBoundingClientRect(); return Math.round(r.left - left + r.width / 2); });
-    svg.replaceChildren(...[[0, 1], [1, 2], [0, 2]].map(([a, b]) => el("path", { d: arc(a, b) })), ...spots.map((x) => el("circle", { cx: x, cy: svg.clientHeight - 6, r: 5 })));
+    svg.replaceChildren(...[[0, 1], [1, 2], [0, 2]].map(([a, b]) => el("path", { d: arc(a, b), "data-arc": `${a}${b}` })), ...spots.map((x) => el("circle", { cx: x, cy: svg.clientHeight - 6, r: 5 })));
   };
   new ResizeObserver(draw).observe(svg);
   const flash = (node, name, ms) => { node.classList.add(name); setTimeout(() => node.classList.remove(name), ms); };
@@ -39,10 +40,12 @@ if (demo) {
     cells[store].textContent = left; flash(cells[store], "sold", 900); flash($$("circle", svg)[store], "on", 1000);
     pill.textContent = "Syncing"; pill.className = "pill"; row.dataset.busy = Number(row.dataset.busy ?? 0) + 1;
     const others = [0, 1, 2].filter((i) => i !== store);
+    // A box of stock goes over the bridge, as in the logo.
     if (!still) others.forEach((i) => {
-      const run = el("path", { d: arc(store, i), class: "run" }); svg.append(run);
-      const long = run.getTotalLength(); run.setAttribute("stroke-dasharray", `44 ${long}`);
-      run.animate([{ strokeDashoffset: 44 }, { strokeDashoffset: -long }], { duration: 750, easing: "ease-in-out" }).onfinish = () => run.remove();
+      const path = $(`[data-arc="${Math.min(store, i)}${Math.max(store, i)}"]`, svg), box = el("rect", { x: -7, y: -7, width: 14, height: 14, rx: 2.5 }), long = path.getTotalLength();
+      const at = (t) => { const p = path.getPointAtLength(long * (store < i ? t : 1 - t)); return { transform: `translate(${p.x}px,${p.y}px)` }; };
+      svg.append(box); path.classList.add("lit");
+      box.animate(Array.from({ length: 25 }, (_, n) => at(n / 24)), { duration: 700, easing: "cubic-bezier(.45,0,.25,1)" }).onfinish = () => { box.remove(); path.classList.remove("lit"); };
     });
     setTimeout(() => {
       others.forEach((i) => { cells[i].textContent = Number(cells[i].textContent) - 1; flash(cells[i], "got", 1100); flash($$("circle", svg)[i], "on", 900); });
@@ -60,6 +63,12 @@ if (demo) {
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.3 }).observe(demo);
   const ORDER = [[0, 0], [2, 1], [1, 2], [3, 0], [0, 1], [2, 2]];
   setInterval(() => { if (!auto || !seen || document.hidden) return; const [r, s] = ORDER[turn++ % ORDER.length]; if (Number($("[data-cell]", rows[r]).textContent) > 3) sell(rows[r], s); }, 2600);
+}
+
+// Pictures that play once when they are seen. Without motion they show their end state.
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { seen.unobserve(e.target); e.target.classList.replace("wait", "play"); } }), { threshold: 0.6 });
+  $$("[data-once]").forEach((ui) => { ui.classList.add("wait"); seen.observe(ui); });
 }
 
 // "It asks": choose one of the two numbers.
