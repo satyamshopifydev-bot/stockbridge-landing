@@ -4,12 +4,12 @@
 :root{
   color-scheme:light dark;
   /* Blue is the brand: logo, main buttons, links. Green, amber and red only say how stock is doing. */
-  --bg:light-dark(#fff,#0d0e12); --band:light-dark(#f6f7fa,#13141a); --card:light-dark(#fff,#191b22); --raise:light-dark(#eef0f5,#252833);
+  --bg:light-dark(#fff,#0e1013); --band:light-dark(#f5f7f9,#14171b); --card:light-dark(#fff,#1a1d22); --raise:light-dark(#ecf0f4,#272b32);
   --line:light-dark(#dfe2ea,#2d303c); --ink:light-dark(#10121a,#f1f2f7); --soft:light-dark(#565b6b,#a6abbb); --arc:light-dark(#c3c9d8,#434859);
-  --brand:light-dark(#2440f5,#3f5bff); --brand-ink:#fff; --link:light-dark(#2440f5,#93a5ff); --tint:light-dark(#e8ebff,#1f2547);
+  --brand:light-dark(#1763cf,#276fd8); --brand-ink:#fff; --link:light-dark(#1763cf,#86b7f7); --tint:light-dark(#e8f1fc,#1a2a42);
   --ok:light-dark(#0a7550,#2ed197); --ok-bg:light-dark(#e1f4eb,#12302a);
   --warn:light-dark(#8a5200,#f3bd62); --warn-bg:light-dark(#fdf0d8,#33270f); --hot:light-dark(#c2361f,#ff8a70);
-  --shade:light-dark(rgb(20 28 70/.2),rgb(0 0 0/.75));
+  --shade:light-dark(rgb(20 35 60/.17),rgb(0 0 0/.75));
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -48,6 +48,8 @@ section{padding:clamp(64px,8vw,112px) 0}
 .top .wrap{display:flex;align-items:center;gap:12px;min-height:68px}
 .brand{display:inline-flex;align-items:center;gap:10px;margin-right:auto;font-weight:600;font-size:19px;letter-spacing:-.02em;text-decoration:none}
 .brand img{flex:none}
+.brand span{font-weight:700;font-size:21px;letter-spacing:-.025em}.brand i{font-style:normal;font-weight:400}
+
 .top nav{display:flex;gap:28px;margin-right:20px}
 .top nav a{padding:10px 0;color:var(--soft);font-weight:500;font-size:16px;text-decoration:none}
 .top nav a:hover,.top nav a[aria-current]{color:var(--ink)}
@@ -61,7 +63,7 @@ section{padding:clamp(64px,8vw,112px) 0}
 .mode svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.600;stroke-linecap:round;stroke-linejoin:round}
 
 /* Hero: four shops around StockBridge. An order in one of them changes the stock in all. */
-.hero{position:relative;padding:clamp(40px,4.5vw,60px) 0 clamp(48px,6vw,84px);overflow:hidden;background:radial-gradient(60% 46% at 50% 66%,light-dark(#dfe5ff,#1c2560),transparent 72%),radial-gradient(40% 30% at 12% 0,light-dark(#eef1ff,#131a3f),transparent 70%)}
+.hero{position:relative;padding:clamp(40px,4.5vw,60px) 0 clamp(48px,6vw,84px);overflow:hidden;background:radial-gradient(56% 44% at 50% 66%,light-dark(#e6f0fa,#17263b),transparent 74%)}
 .defs{position:absolute}
 .head{display:flex;flex-direction:column;align-items:center;text-align:center}
 .head h1{max-width:18ch;font-size:clamp(41px,5.900vw,76px)}
@@ -73,8 +75,8 @@ section{padding:clamp(64px,8vw,112px) 0}
 .scene{position:relative;display:grid;grid-template-columns:minmax(0,350px) minmax(150px,1fr) minmax(0,350px);grid-template-rows:auto auto;gap:34px 0;margin-top:clamp(36px,4.500vw,60px)}
 .beams{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .beams path{fill:none;stroke:var(--arc);stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round}
-.beams .run{stroke:light-dark(#2440f5,#8fa2ff);stroke-width:4.500;filter:drop-shadow(0 0 7px light-dark(#5b75ff,#4f6bff))}
-.beams rect{fill:light-dark(#2440f5,#dfe5ff);filter:drop-shadow(0 0 8px light-dark(#5b75ff,#5f7aff))}
+.beams .run{stroke:light-dark(#1763cf,#7fb4f8);stroke-width:4.500;filter:drop-shadow(0 0 4px light-dark(#8fc0f5,#3c7fd6))}
+.beams rect{fill:light-dark(#1763cf,#cfe3fd)}
 .store{position:relative;z-index:1;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 24px 50px -26px var(--shade);transition:transform .35s cubic-bezier(.2,.9,.3,1.300),border-color .3s,box-shadow .3s}
 .store:nth-of-type(1),.store:nth-of-type(2){grid-column:1}.store:nth-of-type(3),.store:nth-of-type(4){grid-column:3}
 .store:nth-of-type(1),.store:nth-of-type(3){grid-row:1}.store:nth-of-type(2),.store:nth-of-type(4){grid-row:2}
@@ -95,39 +97,39 @@ section{padding:clamp(64px,8vw,112px) 0}
 .store.got .roll{color:var(--ok)}
 .info button{min-height:44px;padding:0 20px;border:0;border-radius:9px;background:var(--ink);color:var(--bg);font-weight:600;font-size:16px;cursor:pointer;transition:transform .12s}
 .info button:hover{background:var(--brand);color:#fff}.info button.press,.info button:active{transform:scale(.9);background:var(--brand);color:#fff}
-.toast{position:absolute;right:12px;top:-22px;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 9px;border-radius:10px;background:var(--brand);color:#fff;font-size:15px;font-weight:600;box-shadow:0 12px 26px -8px rgb(20 40 200/.6);opacity:0;transform:translateY(12px) scale(.85);transition:opacity .2s,transform .4s cubic-bezier(.2,1.200,.3,1.200)}
+.toast{position:absolute;right:12px;top:-22px;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 9px;border-radius:10px;background:var(--brand);color:#fff;font-size:15px;font-weight:600;box-shadow:0 10px 22px -10px var(--shade);opacity:0;transform:translateY(12px) scale(.85);transition:opacity .2s,transform .4s cubic-bezier(.2,1.200,.3,1.200)}
 .toast svg{width:20px;padding:4px;border-radius:50%;background:rgb(255 255 255/.24);fill:none;stroke:#fff;stroke-width:3}
 .toast.on{opacity:1;transform:none}.toast.done{background:var(--ok);color:light-dark(#fff,#04180f);box-shadow:none}.toast.done svg{stroke:currentColor}
 .hub{z-index:1;grid-column:2;grid-row:1/3;place-self:center;text-align:center}
-.hub img{display:block;margin:auto;border-radius:20px;box-shadow:0 0 0 9px light-dark(rgb(36 64 245/.1),rgb(110 135 255/.16)),0 22px 50px -10px rgb(36 64 245/.65)}
+.hub img{display:block;margin:auto;border-radius:20px;box-shadow:0 0 0 9px light-dark(rgb(23 99 207/.09),rgb(134 183 247/.12)),0 18px 36px -14px rgb(18 70 150/.45)}
 .hub.beat img{animation:beat .55s cubic-bezier(.3,.7,.3,1)}
-@keyframes beat{35%{transform:scale(1.130);box-shadow:0 0 0 22px rgb(80 110 255/.12),0 22px 60px -6px rgb(36 64 245/.9)}}
+@keyframes beat{35%{transform:scale(1.130);box-shadow:0 0 0 20px light-dark(rgb(23 99 207/.08),rgb(134 183 247/.1)),0 18px 36px -14px rgb(18 70 150/.45)}}
 .hub p{width:max-content;max-width:176px;margin:24px auto 0;padding:7px 13px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-size:15px;font-weight:600;line-height:1.350}
 .hand{position:absolute;z-index:3;left:0;top:0;width:30px;fill:#fff;stroke:#10121a;stroke-width:1.500;stroke-linejoin:round;filter:drop-shadow(0 4px 6px rgb(0 0 0/.35));opacity:0;transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .3s;pointer-events:none}
 .under{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:center;margin-top:30px;color:var(--soft);font-size:16px}
 
-/* One plan: the main message, on the brand colour in both themes */
-.one{background:linear-gradient(160deg,#3552ff,#1b30de);color:#fff}
+/* One plan: the main message. Large words on a quiet ground. */
 .one .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 72px;align-items:center}
-.one h2{font-size:clamp(38px,5vw,64px);line-height:1.03}
-.one .lead{color:#e3e8ff;max-width:33em}
-.one :focus-visible{outline-color:#fff}
-.step{display:inline-flex;align-items:center;margin-top:30px;padding:5px;border-radius:12px;background:rgb(255 255 255/.16)}
-.step button{width:48px;height:48px;border:0;border-radius:8px;background:#fff;color:#1b30de;font-size:26px;font-weight:600;line-height:1;cursor:pointer}
-.step button:disabled{opacity:.45;cursor:default}
-.step output{min-width:112px;text-align:center;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
-.one .cap{margin-top:16px;color:#d3daff;font-size:16px}
-.bill{padding:26px 28px;border-radius:14px;background:#fff;color:#10121a;box-shadow:0 30px 60px -24px rgb(6 12 70/.6)}
+.one{border-top:1px solid var(--line)}
+.one h2{font-size:clamp(36px,4.600vw,58px);line-height:1.05}
+.one .lead{max-width:33em}
+.step{display:inline-flex;align-items:center;margin-top:28px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--band)}
+.step button{width:46px;height:46px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:24px;font-weight:600;line-height:1;cursor:pointer}
+.step button:hover{border-color:var(--link);color:var(--link)}
+.step button:disabled{opacity:.4;cursor:default}
+.step output{min-width:112px;text-align:center;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+.one .cap{margin-top:14px;color:var(--soft);font-size:16px}
+.bill{padding:26px 28px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 24px 50px -28px var(--shade)}
 .bill h3{font-size:18px}
 .bill ul{min-height:236px;margin-top:10px}
-.bill li{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid #e3e6ee}
-.bill li small{display:block;color:#565b6b;font-size:15px}
+.bill li{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.bill li small{display:block;color:var(--soft);font-size:15px}
 .bill li b{font-variant-numeric:tabular-nums}
-.bill li .free{padding:4px 11px;border-radius:7px;background:#e8ebff;color:#2440f5}
+.bill li .free{padding:4px 11px;border-radius:7px;background:var(--ok-bg);color:var(--ok)}
 .bill li.new{animation:drop .3s ease-out}
 .bill .total{display:flex;justify-content:space-between;align-items:baseline;padding-top:18px;font-weight:600;font-size:18px}
 .bill .total b{font-size:42px;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
-.bill .same{margin-top:10px;color:#565b6b;font-size:15px}
+.bill .same{margin-top:10px;color:var(--soft);font-size:15px}
 
 /* What keeps stock safe */
 #product,.price{background:var(--band);border-block:1px solid var(--line)}
@@ -155,14 +157,14 @@ section{padding:clamp(64px,8vw,112px) 0}
 .play .shelfs [data-z]{animation:zero .35s calc(var(--n)*.22s + .3s) both}
 .play .shelfs i:not([data-z]){animation:hold .5s 1.750s both}
 .play.stop .warn{animation:stamp .4s 1.700s both cubic-bezier(.2,1.300,.4,1)}
-.wait .mini b,.wait .mini .pill,.wait.stop .warn{opacity:0}.wait .shelfs [data-z]{background:light-dark(#b9c4ff,#4a5fcf)}
-@keyframes rise{from{opacity:0;transform:translateY(9px)}}@keyframes show{from{opacity:0}}@keyframes zero{from{background:light-dark(#b9c4ff,#4a5fcf)}50%{transform:scale(1.350)}}@keyframes hold{50%{filter:brightness(1.350)}}@keyframes stamp{from{opacity:0;transform:scale(1.700)}}
+.wait .mini b,.wait .mini .pill,.wait.stop .warn{opacity:0}.wait .shelfs [data-z]{background:light-dark(#bcd4f0,#3f638f)}
+@keyframes rise{from{opacity:0;transform:translateY(9px)}}@keyframes show{from{opacity:0}}@keyframes zero{from{background:light-dark(#bcd4f0,#3f638f)}50%{transform:scale(1.350)}}@keyframes hold{50%{filter:brightness(1.350)}}@keyframes stamp{from{opacity:0;transform:scale(1.700)}}
 /* Cards come up a little the first time they are seen */
 .rise-in{opacity:0;transform:translateY(26px)}.rise-in.in{opacity:1;transform:none;transition:opacity .6s calc(var(--d,0)*90ms),transform .7s calc(var(--d,0)*90ms) cubic-bezier(.2,.8,.2,1)}
 .net path{stroke-dasharray:var(--len,none)}.rise-in .net path{stroke-dashoffset:var(--len)}.rise-in.in .net path{stroke-dashoffset:0;transition:stroke-dashoffset 1.200s .3s cubic-bezier(.4,0,.2,1)}
 .shelfs{display:grid;grid-template-columns:repeat(16,1fr);gap:6px;margin-top:16px}
-.shelfs i{aspect-ratio:1;border-radius:4px;background:light-dark(#b9c4ff,#4a5fcf)}
-.shelfs [data-z]{background:var(--warn)}
+.shelfs i{aspect-ratio:1;border-radius:4px;background:light-dark(#bcd4f0,#3f638f)}
+.shelfs [data-z]{background:light-dark(#eda63c,#f3bd62)}
 .stop .live{display:none}
 .saves li{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
 .saves li:first-child{padding-top:0}.saves li:last-child{border:0;padding-bottom:0}
