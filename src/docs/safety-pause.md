@@ -9,7 +9,7 @@ A wrong CSV import or a broken app can set hundreds of products to 0 in one stor
 
 ## When it pauses
 
-- **Too many products go to 0.** More than 10% of the products of a store within 10 minutes. Up to 10 products may always go to 0, so normal sales don't stop sync.
+- **Too many products go to 0.** More than 10% of the products of a store within 10 minutes. Up to 10 products may always go to 0, so normal sales don't stop sync. The hourly check looks for the same, in case Shopify's messages didn't arrive.
 - **One number jumps.** A product changes by more than 10,000 units at once, because somebody typed 120000 instead of 12.
 
 You get an email. The other stores keep the stock they had.

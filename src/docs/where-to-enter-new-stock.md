@@ -27,6 +27,12 @@ For a full stock count, choose **Pause syncing** on Home first, count, and start
 
 Restock a return once, in the store where the order was placed, at the location that syncs.
 
+## Cancelled orders
+
+A cancelled order puts its units back, and so does a delivery. Shopify's stock message doesn't say which one it was. If you allow StockBridge to read orders, it can tell them apart: units of a cancelled order come back in every store, whichever store you add new stock in.
+
+StockBridge asks for this during setup, once in each store, and Shopify shows its own window for it. It reads the product, quantity, location and sales channel, not who bought it, and doesn't save the orders. You can say no: sync works without it, and an unclear change is counted carefully, so that you don't sell more than you have.
+
 ## Transfers and purchase orders
 
 When Shopify receives a transfer or a purchase order, Available goes up. For StockBridge that is new stock like any other.

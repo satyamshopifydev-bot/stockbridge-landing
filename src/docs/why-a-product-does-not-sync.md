@@ -23,7 +23,11 @@ If neither store tracks it, there is no number to start with. Turn on **Inventor
 
 The product must be stocked at the location that syncs, in both stores. In **Skipped products**, choose **Stock it there**. The location is turned on in Shopify with the stock of the other store.
 
-**Fix all** does this for every product with reason 3 or 4. Stock that is tracked already isn't overwritten.
+**Fix all** does this for every product with reason 3 or 4. Stock that is tracked already isn't overwritten. The list goes in turns, and you can stop it at any time. **Activity** shows how many products were turned on.
+
+### Products that would be sold out
+
+Shopify always sells a product that isn't tracked. If the other store has 0 of it, turning on tracking would take it off sale. **Fix all** leaves these products as they are and lists them. Enter their stock first, or choose **Turn on tracking anyway**.
 
 ## 5. Sync is paused or a rule leaves it out
 

@@ -73,10 +73,13 @@
 <p>For a full stock count, choose <strong>Pause syncing</strong> on Home first, count, and start again. The setup check then shows what differs before anything is written.</p>
 <h2 id="returns">Returns</h2>
 <p>Restock a return once, in the store where the order was placed, at the location that syncs.</p>
+<h2 id="cancelled-orders">Cancelled orders</h2>
+<p>A cancelled order puts its units back, and so does a delivery. Shopify&#39;s stock message doesn&#39;t say which one it was. If you allow StockBridge to read orders, it can tell them apart: units of a cancelled order come back in every store, whichever store you add new stock in.</p>
+<p>StockBridge asks for this during setup, once in each store, and Shopify shows its own window for it. It reads the product, quantity, location and sales channel, not who bought it, and doesn&#39;t save the orders. You can say no: sync works without it, and an unclear change is counted carefully, so that you don&#39;t sell more than you have.</p>
 <h2 id="transfers-and-purchase-orders">Transfers and purchase orders</h2>
 <p>When Shopify receives a transfer or a purchase order, Available goes up. For StockBridge that is new stock like any other.</p>
 <p class="next"><span>Next: <a class="link" href="/docs/pair-locations/">Pair locations</a></span><span>Something unclear? <a class="link" href="mailto:support@stockbridgeapp.com">Write to us</a></span></p></article>
-<nav class="toc" aria-label="On this page"><h2>On this page</h2><a href="#choose-one-store">Choose one store</a><a href="#counting-the-shelf">Counting the shelf</a><a href="#returns">Returns</a><a href="#transfers-and-purchase-orders">Transfers and purchase orders</a></nav></div>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><a href="#choose-one-store">Choose one store</a><a href="#counting-the-shelf">Counting the shelf</a><a href="#returns">Returns</a><a href="#cancelled-orders">Cancelled orders</a><a href="#transfers-and-purchase-orders">Transfers and purchase orders</a></nav></div>
 </main>
 <footer class="foot">
   <div class="wrap">
