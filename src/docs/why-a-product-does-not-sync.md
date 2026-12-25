@@ -25,6 +25,8 @@ The product must be stocked at the location that syncs, in both stores. In **Ski
 
 **Fix all** does this for every product with reason 3 or 4. Stock that is tracked already isn't overwritten. The list goes in turns, and you can stop it at any time. **Activity** shows how many products were turned on.
 
+Changed your mind? For 24 hours, **Skipped products** has an **Undo** for the last fix. Tracking is turned off again, the location is removed again, and the other store keeps its stock.
+
 ### Products that would be sold out
 
 Shopify always sells a product that isn't tracked. If the other store has 0 of it, turning on tracking would take it off sale. **Fix all** leaves these products as they are and lists them. Enter their stock first, or choose **Turn on tracking anyway**.
