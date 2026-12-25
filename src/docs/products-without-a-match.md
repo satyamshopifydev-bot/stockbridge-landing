@@ -15,7 +15,7 @@ A product without a match isn't synced and its stock isn't touched. Open **Insig
 
 **Fix the SKU in Shopify.** Enter the same SKU or barcode in both stores. StockBridge matches the product within a few minutes. This is the best way, because the next person who looks at the product sees it too.
 
-**Find the match by hand.** Choose **Find a match** next to the product and search the other store by name or SKU.
+**Find the match by hand.** Choose **Find match** next to the product and search the other store by name or SKU.
 
 **Match many with a file.** [Match with a CSV file](/docs/match-with-csv/)
 

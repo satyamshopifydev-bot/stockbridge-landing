@@ -19,7 +19,7 @@ Matching works for each variant. A T-shirt in four sizes has four matches.
 | Status | Meaning | What to do |
 |---|---|---|
 | Matched | Exactly one product fits in each store. | Nothing. |
-| Needs a look | More than one product fits. | Pick the right one. |
+| Pick one | More than one product fits. | Choose **Pick the right product**. You see the SKU and the stock of each. |
 | Same SKU twice | Two products in one store have the same SKU. | Give each its own SKU in Shopify, then choose **Match again**. |
 
 ## Products without a match
