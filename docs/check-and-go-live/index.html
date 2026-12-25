@@ -50,10 +50,12 @@
 <li>set numbers such as -999 to 0. They usually mean &quot;always available&quot; and aren&#39;t real stock,</li>
 <li>change a single product with <strong>Change</strong> in the table.</li>
 </ul>
+<p>Stock below zero counts as 0: if you use a store that shows -4, both stores get 0. If a connection also copies stock below zero, -4 is copied as it is.</p>
 <h2 id="read-the-table">Read the table</h2>
 <p>The biggest changes come first. <strong>Now</strong> is the number in Shopify at this moment, <strong>After</strong> is what StockBridge would write. Download the list as a CSV file if you want to check it with somebody else.</p>
 <h2 id="products-that-can-39-t-sync-yet">Products that can&#39;t sync yet</h2>
-<p>Stock must be tracked in both stores, and the product must be stocked at the paired location. Fix it in Shopify and choose <strong>Read the stock again</strong>, or remove these products from sync. You can also start without them.</p>
+<p>Stock must be tracked in both stores, and the product must be stocked at the paired location. Choose <strong>Fix all</strong>, and StockBridge turns both on in Shopify with the stock of the other store. This is written right away, not when you go live. The other store has to accept the connection first.</p>
+<p>You can also remove these products from sync, or start without them and fix them later.</p>
 <h2 id="after-you-go-live">After you go live</h2>
 <p>The first updates take a few minutes. StockBridge then reads a few products from both stores and shows whether they match. You can also run a live test: it adds 1 to a product, waits for the other store, and sets it back.</p>
 <div class="note"><p>Did something go wrong? Open <strong>Backups</strong>, choose the backup from before sync started, and put the old numbers back.</p>

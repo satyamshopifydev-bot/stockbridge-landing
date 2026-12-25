@@ -15,11 +15,15 @@ It is in **Needs review** because the two numbers can't both be right. [What to 
 
 ## 3. Shopify doesn't track it
 
-In Shopify, open the product and look for **Inventory tracked**. It must be on in both stores.
+Both stores have to track its stock. Open **Insights**, **Skipped products** and choose **Turn on tracking**. StockBridge gives the product the stock of the other store first and turns tracking on after that, so it isn't sold out for a moment.
+
+If neither store tracks it, there is no number to start with. Turn on **Inventory tracked** in Shopify in the store that knows the stock.
 
 ## 4. It isn't stocked at the location
 
-The product must be stocked at the location that syncs, in both stores. The report **Skipped products** lists all products with reason 3 or 4. Once this is fixed, the product syncs with its next stock change.
+The product must be stocked at the location that syncs, in both stores. In **Skipped products**, choose **Stock it there**. The location is turned on in Shopify with the stock of the other store.
+
+**Fix all** does this for every product with reason 3 or 4. Stock that is tracked already isn't overwritten.
 
 ## 5. Sync is paused or a rule leaves it out
 

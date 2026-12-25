@@ -19,13 +19,17 @@ Some products can follow another choice:
 - set numbers such as -999 to 0. They usually mean "always available" and aren't real stock,
 - change a single product with **Change** in the table.
 
+Stock below zero counts as 0: if you use a store that shows -4, both stores get 0. If a connection also copies stock below zero, -4 is copied as it is.
+
 ## Read the table
 
 The biggest changes come first. **Now** is the number in Shopify at this moment, **After** is what StockBridge would write. Download the list as a CSV file if you want to check it with somebody else.
 
 ## Products that can't sync yet
 
-Stock must be tracked in both stores, and the product must be stocked at the paired location. Fix it in Shopify and choose **Read the stock again**, or remove these products from sync. You can also start without them.
+Stock must be tracked in both stores, and the product must be stocked at the paired location. Choose **Fix all**, and StockBridge turns both on in Shopify with the stock of the other store. This is written right away, not when you go live. The other store has to accept the connection first.
+
+You can also remove these products from sync, or start without them and fix them later.
 
 ## After you go live
 

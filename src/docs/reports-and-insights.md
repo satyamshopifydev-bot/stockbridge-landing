@@ -24,7 +24,7 @@ Set the limit for low stock under **Settings**, **Notifications**. You can get t
 | Stock differences | Matched products with different stock |
 | Unmatched products | Products with no match, and why |
 | Duplicate SKUs | The same SKU twice in one store |
-| Skipped products | Not tracked, or not stocked at the location |
+| Skipped products | Not tracked, or not stocked at the location. One click fixes them |
 | Activity export | Every stock change as a file, up to 20,000 lines |
 
 Each report can be downloaded as a CSV file.

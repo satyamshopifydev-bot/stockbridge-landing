@@ -15,14 +15,15 @@ The quickest way: open **Settings**, **Sync & safety** and enter tags under **Do
 
 Open **Sync rules** and choose **Add rule**.
 
-1. **Applies to:** tag, collection, vendor, SKU, product type or all products.
-2. **What it does:**
-   - keep units back,
-   - share a part of the stock,
-   - copy in one direction,
-   - don't sync,
-   - sync only products with a tag.
-3. Check the line below the form. It says how many matched products fit the rule.
+1. **Which products?** Choose vendor, tag, collection, type, SKU or all products. For vendors, tags, collections and types, tick one or more from the list of your store.
+2. **What should the other store show?**
+   - keep some units back,
+   - share only a part of the stock,
+   - copy in one direction only,
+   - don't sync them.
+3. The example shows the result with real numbers. The line below it says how many matched products fit.
+
+With **Sync only products with a tag**, everything without that tag is left out.
 
 ## The order counts
 
@@ -30,6 +31,6 @@ Rules are checked from top to bottom and the first one that fits is used. A rule
 
 ## When a rule starts
 
-With the next stock change of a product. A number that has already been copied stays as it is.
+Right away. StockBridge works out the products it fits and gives them their new number within a minute or so. The same happens when you change or delete a rule.
 
 > Rules don't apply to connections that also copy stock below zero.
