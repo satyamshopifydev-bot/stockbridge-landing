@@ -58,7 +58,13 @@
 </ol>
 <p>With <strong>Sync only products with a tag</strong>, everything without that tag is left out.</p>
 <h2 id="the-order-counts">The order counts</h2>
-<p>Rules are checked from top to bottom and the first one that fits is used. A rule that needs a tag comes before all others.</p>
+<p>One rule counts for each product: the first one in the list that fits. StockBridge puts a new rule in its place:</p>
+<ol>
+<li><strong>Don&#39;t sync them</strong> and <strong>Sync only products with a tag</strong></li>
+<li>rules for a vendor, tag, collection, type or SKU</li>
+<li>rules for <strong>All products</strong></li>
+</ol>
+<p>So you can share 80% of everything and still leave out one tag. If two rules of the same kind fit a product, the older one counts.</p>
 <h2 id="when-a-rule-starts">When a rule starts</h2>
 <p>Right away. StockBridge works out the products it fits and gives them their new number within a minute or so. The same happens when you change or delete a rule.</p>
 <div class="note"><p>Rules don&#39;t apply to connections that also copy stock below zero.</p>

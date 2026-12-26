@@ -27,7 +27,13 @@ With **Sync only products with a tag**, everything without that tag is left out.
 
 ## The order counts
 
-Rules are checked from top to bottom and the first one that fits is used. A rule that needs a tag comes before all others.
+One rule counts for each product: the first one in the list that fits. StockBridge puts a new rule in its place:
+
+1. **Don't sync them** and **Sync only products with a tag**
+2. rules for a vendor, tag, collection, type or SKU
+3. rules for **All products**
+
+So you can share 80% of everything and still leave out one tag. If two rules of the same kind fit a product, the older one counts.
 
 ## When a rule starts
 
