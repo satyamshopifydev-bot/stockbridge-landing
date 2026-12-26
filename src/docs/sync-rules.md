@@ -23,6 +23,8 @@ Open **Sync rules** and choose **Add rule**.
    - don't sync them.
 3. The example shows the result with real numbers. The line below it says how many matched products fit.
 
+With **Copy in one direction only**, the store you choose leads: its stock is copied, and a sale in the other store isn't copied back. When you add the rule, the other store gets the number of the leading store.
+
 With **Sync only products with a tag**, everything without that tag is left out.
 
 ## The order counts
