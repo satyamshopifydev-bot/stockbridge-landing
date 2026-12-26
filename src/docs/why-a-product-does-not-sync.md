@@ -15,7 +15,7 @@ It is in **Needs review** because the two numbers can't both be right. [What to 
 
 ## 3. Shopify doesn't track it
 
-Both stores have to track its stock. Open **Insights**, **Skipped products** and choose **Turn on tracking**. StockBridge gives the product the stock of the other store first and turns tracking on after that, so it isn't sold out for a moment.
+Both stores have to track its stock. On **Products**, such a product says **Can't sync**. Open it and choose **Turn on tracking**. For many at once, open **Insights**, **Skipped products**. StockBridge gives the product the stock of the other store first and turns tracking on after that, so it isn't sold out for a moment.
 
 If neither store tracks it, there is no number to start with. Turn on **Inventory tracked** in Shopify in the store that knows the stock.
 
