@@ -12,7 +12,7 @@ A match tells StockBridge that a product in one store and a product in the other
 
 Matching works for each variant. A T-shirt in four sizes has four matches.
 
-![Matched products, products that need a look, and SKUs used twice](setupmatch)
+![Matched products, products to pick, and SKUs used twice](setupmatch)
 
 ## What the status means
 
