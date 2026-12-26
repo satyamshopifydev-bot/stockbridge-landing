@@ -15,6 +15,10 @@ Open **Settings**, **Plan & billing** in your main store. Shopify handles the pa
 
 Paid plans start with a 14-day trial, once for each store. If you change to Basic during the trial, it ends at that moment and nothing is charged.
 
+## If you change your mind
+
+After you change to Basic, the page **Plan & billing** shows the day until which your old plan is paid for. It covers your stores until then, so you don't need to choose it again before that day. A trial that is used up doesn't start again.
+
 ## If the smaller plan is too small
 
 Products over the limit stop syncing. Their stock stays as it is, and nothing is deleted. If the smaller plan covers fewer stores than you have, disconnect a store first.
