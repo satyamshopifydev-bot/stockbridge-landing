@@ -35,6 +35,10 @@ One rule counts for each product: the first one in the list that fits. StockBrid
 
 So you can share 80% of everything and still leave out one tag. If two rules of the same kind fit a product, the older one counts.
 
+## Three or more stores
+
+Each pair of stores has its own rules. Your main store can share everything with one store and only half with another. To use the same rule for several stores, add it once for each pair. Tags in **Don't sync products with these tags** apply to all your stores.
+
 ## When a rule starts
 
 Right away. StockBridge works out the products it fits and gives them their new number within a minute or so. The same happens when you change or delete a rule.
