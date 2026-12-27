@@ -13,7 +13,7 @@ document.addEventListener("keydown", (e) => { if (e.key !== "Escape" || !nav?.cl
 const root = document.documentElement, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const showMode = () => {
   $$("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === root.dataset.theme)));
-  $("meta[name=theme-color]").content = root.dataset.theme === "light" ? "#fdfdfb" : "#121614";
+  $("meta[name=theme-color]").content = root.dataset.theme === "light" ? "#fdfcfa" : "#161214";
 };
 $$("[data-mode]").forEach((button) => button.addEventListener("click", () => {
   const change = () => { root.dataset.theme = button.dataset.mode; showMode(); };
@@ -22,54 +22,64 @@ $$("[data-mode]").forEach((button) => button.addEventListener("click", () => {
 }));
 showMode();
 
-// The hero. One shop sells, StockBridge passes it on, the other shops follow.
-// One calm movement: a dot along a line, then the new number fades in. It never talks to a store.
+const wait = (ms) => new Promise((done) => setTimeout(done, still ? 0 : ms));
+// A number changes: the old one fades down, the new one fades in.
+const turn = (box, n) => {
+  const old = $$("[data-num]", box).pop(); if (still) { old.textContent = n; return; }
+  const next = old.cloneNode(); next.textContent = n; old.removeAttribute("data-num"); old.after(next);
+  const time = { duration: 420, easing: "cubic-bezier(.4,0,.2,1)" };
+  old.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(6px)" }], { ...time, fill: "forwards" }).onfinish = () => old.remove();
+  next.animate([{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }], time);
+};
+// The hero. A small label with the change travels along the line, then the number changes.
+// It plays three times by itself, then it waits for a click. It never talks to a store.
 const scene = $("[data-scene]");
 if (scene) {
-  const NAMES = ["Retail", "Wholesale", "UK", "Canada"], GLIDE = "cubic-bezier(.4,0,.2,1)";
-  const shops = $$("[data-store]", scene), hub = $("[data-hub]", scene), say = $("[data-say]", scene), svg = $(".beams", scene), play = $("[data-play]");
-  const wait = (ms) => new Promise((done) => setTimeout(done, still ? 0 : ms));
-  let stock = 42, busy = false, auto = !still, seen = false, turn = 0, lines = [];
-  const el = (tag, at) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
-  // One line from the logo to each shop.
+  const NAMES = ["Retail", "Wholesale", "UK", "Canada"], shops = $$("[data-store]", scene), hub = $("[data-hub]", scene), say = $("[data-say]", scene), svg = $(".beams", scene);
+  const play = $("[data-play]"), add = $("[data-add]"), bad = $("[data-bad]");
+  let stock = 42, busy = false, auto = !still, seen = false, rounds = 0, paused = false, lines = [];
+  const make = (tag, at, text) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in at) e.setAttribute(k, at[k]); if (text) e.textContent = text; return e; };
   const draw = () => {
-    const box = scene.getBoundingClientRect(), mid = $("img", hub).getBoundingClientRect(), hx = mid.left - box.left + mid.width / 2, hy = mid.top - box.top + mid.height / 2;
-    lines = shops.map((shop) => { const r = shop.getBoundingClientRect(), x = r.left - box.left + r.width / 2, y = (r.top < mid.top ? r.bottom : r.top) - box.top; return `M${x} ${y}Q${x} ${hy} ${hx} ${hy}`; });
-    svg.replaceChildren(...lines.map((d) => el("path", { d })));
+    const box = scene.getBoundingClientRect(), m = $("img", hub).getBoundingClientRect(), hx = m.left - box.left + m.width / 2, hy = m.top - box.top + m.height / 2;
+    lines = shops.map((shop, i) => { const r = shop.getBoundingClientRect(), x = r.left - box.left + r.width / 2, y = (i ? r.top : r.bottom) - box.top; return i ? `M${x} ${y}C${x} ${y - 46} ${hx} ${hy + 46} ${hx} ${hy}` : `M${hx} ${y}L${hx} ${hy}`; });
+    svg.replaceChildren(...lines.map((d) => make("path", { d })));
   };
   new ResizeObserver(draw).observe(scene);
-  const tell = async (text) => { say.style.opacity = 0; await wait(220); say.textContent = text; say.style.opacity = 1; };
-  const change = (shop) => {
-    const old = $("[data-num]", shop); if (still) { old.textContent = stock; return; }
-    const next = old.cloneNode(); next.textContent = stock; old.removeAttribute("data-num"); old.after(next);
-    old.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(6px)" }], { duration: 450, easing: GLIDE, fill: "forwards" }).onfinish = () => old.remove();
-    next.animate([{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }], { duration: 450, easing: GLIDE });
-  };
-  const send = (i, toHub) => new Promise((done) => {
+  const send = (i, toHub, text) => new Promise((done) => {
     if (still) return done();
-    const path = el("path", { d: lines[i], class: "run" }), dot = el("circle", { r: 4.5 }), time = { duration: 1000, easing: GLIDE, fill: "forwards" }; svg.append(path, dot);
-    const long = path.getTotalLength(); path.style.strokeDasharray = `${long} ${long}`;
-    path.animate([{ strokeDashoffset: toHub ? long : -long }, { strokeDashoffset: 0 }], time);
-    dot.animate(Array.from({ length: 31 }, (_, n) => { const t = n / 30, p = path.getPointAtLength(long * (toHub ? t : 1 - t)); return { transform: `translate(${p.x}px,${p.y}px)`, opacity: Math.min(1, t * 8, (1 - t) * 8) }; }), time).onfinish = () => {
-      dot.remove(); done(); path.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: GLIDE, fill: "forwards" }).onfinish = () => path.remove();
-    };
+    const path = make("path", { d: lines[i], class: "run" }), chip = make("g", { class: "chip" }), long0 = text.length > 2 ? 44 : 36;
+    chip.append(make("rect", { x: -long0 / 2, y: -12, width: long0, height: 24, rx: 7 }), make("text", {}, text)); svg.append(path, chip);
+    const long = path.getTotalLength(), time = { duration: i ? 1000 : 700, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" };
+    path.style.strokeDasharray = `${long} ${long}`; path.animate([{ strokeDashoffset: toHub ? long : -long }, { strokeDashoffset: 0 }], time);
+    chip.animate(Array.from({ length: 25 }, (_, n) => { const t = n / 24, p = path.getPointAtLength(long * (toHub ? t : 1 - t)); return { transform: `translate(${p.x}px,${p.y}px)`, opacity: Math.min(1, t * 7, (1 - t) * 7) }; }), time).onfinish = () => { chip.remove(); path.remove(); done(); };
   });
   const mark = (shop, name, text) => { $("[data-note]", shop).textContent = text; shop.classList.add(name); };
-  const clear = () => shops.forEach((s) => s.classList.remove("sold", "got"));
+  const clear = () => shops.forEach((s) => s.classList.remove("sold", "got", "bad"));
+  const lock = (on) => { busy = on; };
+  const spread = async (from, text) => { await Promise.all(shops.map(async (s, i) => { if (i === from) return; await send(i, false, text); turn(s, stock); mark(s, "got", "Updated"); })); say.textContent = `All 4 stores show ${stock}`; await wait(2000); clear(); lock(false); };
   const sell = async (i) => {
-    if (busy) return; busy = true; clear();
-    const shop = shops[i], others = shops.filter((s) => s !== shop);
-    stock = stock <= 1 ? 42 : stock - 1;
-    mark(shop, "sold", "1 sold"); change(shop); tell(`${NAMES[i]} sold one`);
-    await wait(650); await send(i, true); tell("Updating the others");
-    await wait(120); await Promise.all(others.map(async (s) => { await send(shops.indexOf(s), false); change(s); mark(s, "got", "Updated"); }));
-    tell(`All 4 stores show ${stock}`); await wait(2200); clear(); busy = false;
+    if (busy || paused) return; lock(true); clear(); stock = stock <= 1 ? 42 : stock - 1;
+    mark(shops[i], "sold", "1 sold"); turn(shops[i], stock); say.textContent = `${NAMES[i]} sold one`;
+    await wait(550); await send(i, true, "−1"); await spread(i, "−1");
+  };
+  const more = async () => {
+    if (busy || paused) return; lock(true); clear(); stock += 12;
+    mark(shops[0], "sold", "12 added"); turn(shops[0], stock); say.textContent = "A higher number waits 2 minutes"; await wait(2200);
+    say.textContent = "2 minutes later"; await send(0, true, "+12"); await spread(0, "+12");
+  };
+  const wrong = async () => {
+    if (busy) return; lock(true); clear();
+    if (paused) { paused = false; scene.classList.remove("paused"); turn(shops[0], stock); say.textContent = "Stock is back. In sync again."; bad.textContent = "Try a bad import"; }
+    else { paused = true; scene.classList.add("paused"); turn(shops[0], 0); mark(shops[0], "bad", "Import set it to 0"); shops.slice(1).forEach((s) => mark(s, "got", "Kept")); say.textContent = "Paused: 12 of 48 products went to 0"; bad.textContent = "Put the stock back"; }
+    $$("button", scene).forEach((b) => { b.disabled = paused; }); add.disabled = paused; await wait(400); lock(false);
   };
   const setAuto = (on) => { auto = on; play.textContent = on ? "Pause" : "Play"; };
   shops.forEach((shop, i) => $("[data-buy]", shop).addEventListener("click", () => { setAuto(false); sell(i); }));
-  play.addEventListener("click", () => setAuto(!auto)); setAuto(auto);
+  add.addEventListener("click", () => { setAuto(false); more(); }); bad.addEventListener("click", () => { setAuto(false); wrong(); });
+  play.addEventListener("click", () => { rounds = 0; setAuto(!auto); }); play.hidden = still;
+  setAuto(auto);
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.35 }).observe(scene);
-  (async () => { for (; !still;) { await wait(1800); if (auto && seen && !document.hidden && !busy) await sell([2, 0, 3, 1][turn++ % 4]); } })();
+  (async () => { for (; !still;) { await wait(1600); if (!auto || !seen || document.hidden || busy || paused) continue; await sell([2, 1, 0][rounds % 3]); if (++rounds >= 3) setAuto(false); } })();
 }
 
 // The bill: one store pays, the others are at $0. Prices are the monthly ones of the plans below.
@@ -97,12 +107,15 @@ if (bill) {
   shown = 4; draw();
 }
 
-// Pictures that play once when they are seen, and cards that come up. Without motion they are just there.
+// Pictures that play once when they are seen, and again on request. Without motion they are just there.
+const replay = (ui) => { const c = $("[data-live]", ui); if (c) { ui.classList.remove("live"); c.hidden = false; $("[data-check-say]", ui).textContent = "Nothing has changed in your stores yet."; $$(".pill.ok", ui).forEach((p) => { p.textContent = "Will update"; }); } if (still) return; ui.classList.remove("wait", "play"); void ui.offsetWidth; ui.classList.add("play"); };
 if (!still) {
-  const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { seen.unobserve(e.target); e.target.classList.replace("wait", "play"); e.target.classList.add("in"); } }), { threshold: 0.3 });
+  const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { seen.unobserve(e.target); e.target.classList.replace("wait", "play"); } }), { threshold: 0.35 });
   $$("[data-once]").forEach((ui) => { ui.classList.add("wait"); seen.observe(ui); });
-  $$(".bento article, .three article, .plans article, .bill, .facts div, .quotes blockquote").forEach((card) => { if (card.getBoundingClientRect().top < innerHeight) return; card.style.setProperty("--d", [...card.parentElement.children].indexOf(card) % 4); card.classList.add("rise-in"); seen.observe(card); });
 }
+$$("[data-again]").forEach((b) => { b.hidden = still; b.addEventListener("click", () => replay($("[data-once]", b.closest("article")))); });
+$$("[data-hand]").forEach((b) => b.addEventListener("click", () => { const pill = document.createElement("span"); pill.className = "pill"; pill.textContent = "By hand"; b.closest("li").classList.remove("open"); b.replaceWith(pill); }));
+$$("[data-check]").forEach((ui) => $("[data-live]", ui).addEventListener("click", (e) => { e.target.hidden = true; ui.classList.add("live"); $$(".pill.ok", ui).forEach((p) => { p.textContent = "Updated"; }); $("[data-check-say]", ui).textContent = "2 products updated. Oak Tray waits for you."; }));
 
 // "It asks": choose one of the two numbers.
 $$("[data-pick]").forEach((button) => button.addEventListener("click", () => {

@@ -33,8 +33,8 @@ function page({ title, description, path, body, data = [], type = "website", pla
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 ${listed ? `<link rel="canonical" href="${SITE}${path}">\n<meta name="robots" content="index, follow, max-image-preview:large">` : '<meta name="robots" content="noindex">'}
-<meta name="theme-color" content="#fdfdfb">
-<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#fdfcfa">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="StockBridge"><meta property="og:locale" content="en_US">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${SITE}${path}">
 <meta property="og:image" content="${SITE}/assets/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
