@@ -9,7 +9,7 @@ menu?.addEventListener("click", () => { showMenu(!nav.classList.contains("open")
 nav?.addEventListener("click", (e) => e.target.closest("a") && showMenu(false));
 document.addEventListener("keydown", (e) => { if (e.key !== "Escape" || !nav?.classList.contains("open")) return; showMenu(false); menu.focus(); });
 
-// The site is dark. Who chooses light gets light on the next visit too (the script in the head sets it).
+// The site is light. Who chooses dark gets dark on the next visit too (the script in the head sets it).
 const root = document.documentElement, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const showMode = () => {
   $$("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === root.dataset.theme)));

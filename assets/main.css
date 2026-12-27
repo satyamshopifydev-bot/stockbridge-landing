@@ -2,7 +2,7 @@
    Every colour is a token with a light and a dark value. */
 @font-face{font-family:Manrope;src:url(fonts/manrope-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
 :root{
-  color-scheme:dark;
+  color-scheme:light;
   /* The StockBridge greens on warm paper. Lime only on dark green. Amber and red only say how stock is doing. */
   --bg:light-dark(#fdfdfb,#121614); --band:light-dark(#f6f8f3,#161b19); --card:light-dark(#fff,#1c2220); --raise:light-dark(#edf2ea,#272e2b);
   --line:light-dark(#e6ebe3,#2d3532); --ink:light-dark(#2a433c,#e6ebe8); --soft:light-dark(#5b6b65,#9ea9a4); --arc:light-dark(#d5e0d7,#38423e);
