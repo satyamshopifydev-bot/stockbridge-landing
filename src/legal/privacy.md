@@ -11,7 +11,7 @@ StockBridge ("we", "us", "our") is committed to protecting your privacy. This Pr
 When you install StockBridge, we collect:
 
 - **Store Information:** Shopify store domain, access tokens, store owner email
-- **Product Data:** Product variant IDs, SKUs, barcodes, and inventory quantities — used solely for sync
+- **Product Data:** Product titles and options, variant IDs, SKUs, barcodes, vendor, tags, cost per item, locations and inventory quantities. We use them to match products, sync stock, make stock backups and show stock value in Insights
 - **Sync Logs:** History of inventory sync events, including quantities, timestamps, and sync status
 - **Connection Data:** Which stores are connected to each other for syncing
 - **Billing Data:** Subscription plan information (processed by Shopify Billing — we do not store payment details)
@@ -20,7 +20,9 @@ When you install StockBridge, we collect:
 - **Trial and earlier price:** When a store starts a plan, we record the date under a coded form of its address, so that each store has one trial. If the store pays a price that we no longer offer, we record that price too
 - **Record of privacy requests:** When Shopify sends us a privacy request, we record the store address, the date, the type of request and what we did. It doesn't contain customer data
 
-We do NOT collect: customer names, email addresses, phone numbers or addresses, payment or financial information, or any data not directly related to inventory sync.
+**On this website:** When you use the contact form, we receive your name, your email address, the store address if you enter one, and your message. We use them only to answer you.
+
+From your store, we do NOT collect: customer names, email addresses, phone numbers or addresses, payment or financial information, or any data not directly related to inventory sync.
 
 ## 2. How We Use Your Information
 
@@ -45,6 +47,7 @@ We do NOT collect: customer names, email addresses, phone numbers or addresses, 
 - Data is retained while your StockBridge account is active
 - Sync logs are kept in the app for about 30 days, then moved to a private archive. They are deleted when your store data is deleted
 - After you uninstall, Shopify asks us to delete your store data 48 hours later, and we delete it then
+- Messages from the contact form are kept as long as we need them to answer you, and deleted when you ask us to
 - You may request immediate deletion by contacting privacy@stockbridgeapp.com
 - Stock backups before a big change are kept for 90 days, backups of every night for 7 days. They are deleted earlier when you delete your StockBridge data, or 48 hours after you uninstall
 - The start of a trial and an earlier price are kept after you uninstall
@@ -72,6 +75,8 @@ StockBridge uses the following third-party services:
 - **Railway:** Database hosting (railway.app/legal/privacy)
 - **Upstash:** Redis cache (upstash.com/trust/privacy)
 - **Resend:** Transactional email (resend.com/legal/privacy-policy)
+- **Cloudflare:** Hosting of this website (cloudflare.com/privacypolicy)
+- **FormSubmit:** Sends the messages of this website's contact form to our mailbox (formsubmit.co)
 
 ## 7. Cookies
 

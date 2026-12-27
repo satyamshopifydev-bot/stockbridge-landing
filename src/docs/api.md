@@ -43,12 +43,12 @@ The change is made in the store of the key and is then copied to the other store
 
 ## Limits
 
-| Plan | Requests a minute |
-|---|---|
-| Basic | 10 |
-| Starter | 30 |
-| Growth | 60 |
-| Business | 120 |
+| Plan | Read and write keys, requests a minute | Matches key, requests an hour |
+|---|---|---|
+| Basic | 10 | 100 |
+| Starter | 30 | 300 |
+| Growth | 60 | 600 |
+| Business | 120 | 1,000 |
 
 Over the limit you get the status 429 and a `Retry-After` header.
 

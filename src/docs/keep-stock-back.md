@@ -9,7 +9,7 @@ It helps when a store takes large orders, or when two stores often sell the last
 
 ## For all products
 
-Open **Stores**, choose **Edit** next to the store and enter the **Buffer**. It counts for products that are matched from now on. **Apply to all matched products** sets it for the products you already have.
+Open **Stores**, choose **Edit** next to the store and enter **Units kept back**. The number counts for products that are matched from now on. For the products you already have, choose the button next to **Already matched**, for example **Use 5 for all 240**.
 
 ## For some products
 

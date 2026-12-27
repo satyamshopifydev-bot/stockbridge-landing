@@ -7,7 +7,7 @@ A Shopify store can have several locations: a warehouse, a shop, a fulfilment pa
 
 ## Set a pair
 
-During setup it is part of step 4. Later, open **Stores**, choose **Edit** and look for **Locations that share stock**. Choose a location on each side. **Add another pair** adds a second one.
+During setup it is part of step 4. Later, open **Stores**, choose **Edit** and look for **Locations that share stock**. Choose a location on each side. **Add another location** adds a second pair.
 
 Example:
 

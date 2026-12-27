@@ -37,7 +37,7 @@ All four sync stock. The others also do more:
 | | StockBridge | Syncio | Huzk | Multi-Store Sync Power |
 |---|---|---|---|---|
 | Copy titles, prices and photos | **No** | Add-on | Yes | Yes |
-| Forward orders to another store | **No** | Add-on | Yes, a number per month | Yes |
+| Forward orders to another store | **No** | Add-on | – | Yes |
 | Work with WooCommerce | **No** | Yes | – | – |
 
 A dash means that we didn't find it on the app's page.
@@ -45,7 +45,7 @@ A dash means that we didn't find it on the app's page.
 ## When another app fits better
 
 - **You want the same products in every store**, with titles, photos and prices kept in step. StockBridge only syncs stock. Look at Multi-Store Sync Power, Huzk or Syncio.
-- **You sell for other people's stores** and need orders and payouts passed on. That is what Syncio is made for. Multi-Store Sync Power and Huzk can pass on orders too.
+- **You sell for other people's stores** and need orders and payouts passed on. That is what Syncio is made for. Multi-Store Sync Power passes on orders too.
 - **One of your shops runs on WooCommerce.** Syncio connects both.
 
 ## When StockBridge fits

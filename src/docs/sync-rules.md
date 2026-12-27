@@ -43,6 +43,6 @@ Each pair of stores has its own rules. Your main store can share everything with
 
 ## When a rule starts
 
-Right away. StockBridge works out the products it fits and gives them their new number within a minute or so. The same happens when you change or delete a rule.
+Right away. StockBridge works out the products it fits, and the other store gets the new numbers within a few minutes. The same happens when you change or delete a rule.
 
 > Rules don't apply to connections that also copy stock below zero.

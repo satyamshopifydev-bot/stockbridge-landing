@@ -44,7 +44,7 @@ You agree NOT to:
 
 ## 5. Service Availability
 
-- We strive for 99.9% uptime but do not guarantee uninterrupted service
+- We work to keep the service available but do not guarantee uninterrupted service
 - Scheduled maintenance will be announced in advance when possible
 - Sync delays may occur due to Shopify API rate limits or third-party outages
 
@@ -75,7 +75,7 @@ THE SERVICE IS PROVIDED "AS IS" WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLI
 
 - You may cancel your subscription at any time by uninstalling StockBridge from your Shopify store
 - We may suspend or terminate your access for violation of these Terms
-- Upon termination, your data will be deleted within 48 hours per our Privacy Policy
+- After you uninstall, your data is deleted as described in our [Privacy Policy](/privacy)
 
 ## 11. Changes to Terms
 

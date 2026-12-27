@@ -5,9 +5,9 @@ const $$ = (q, el = document) => [...el.querySelectorAll(q)];
 // The menu on small screens.
 const menu = $(".menu"), nav = $("#nav");
 const showMenu = (open) => { nav.classList.toggle("open", open); menu.setAttribute("aria-expanded", String(open)); };
-menu?.addEventListener("click", () => showMenu(!nav.classList.contains("open")));
+menu?.addEventListener("click", () => { showMenu(!nav.classList.contains("open")); if (nav.classList.contains("open")) $("a", nav).focus(); }); // the links stand before the button in the page
 nav?.addEventListener("click", (e) => e.target.closest("a") && showMenu(false));
-document.addEventListener("keydown", (e) => e.key === "Escape" && nav && showMenu(false));
+document.addEventListener("keydown", (e) => { if (e.key !== "Escape" || !nav?.classList.contains("open")) return; showMenu(false); menu.focus(); });
 
 // The site is dark. Who chooses light gets light on the next visit too (the script in the head sets it).
 const root = document.documentElement, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -147,7 +147,7 @@ const find = $("[data-find]"), hits = $("[data-hits]");
 if (find) {
   const list = JSON.parse($("#docs-list").textContent);
   find.addEventListener("input", () => {
-    const words = find.value.toLowerCase().split(/\s+/).filter((w) => w.length > 1);
+    const words = find.value.toLowerCase().split(/[\s-]+/).filter((w) => w.length > 1);
     const has = (text) => words.every((w) => text.toLowerCase().includes(w));
     const found = words.length ? list.filter((d) => has(`${d.title} ${d.text}`)).sort((a, b) => has(b.title) - has(a.title)).slice(0, 6) : [];
     hits.hidden = !words.length;
@@ -157,6 +157,9 @@ if (find) {
     }) : [Object.assign(document.createElement("li"), { innerHTML: "<p>Nothing found. Try another word, or write to support@stockbridgeapp.com.</p>" })]));
   });
 }
+
+// A message of spaces only isn't a message.
+$$("#contact [required]").forEach((field) => field.addEventListener("change", () => { field.value = field.value.trim(); }));
 
 // Back from the contact form.
 if (new URLSearchParams(location.search).get("contact") === "sent") { const note = $("#contact-result"); if (note) { note.hidden = false; note.focus(); } }

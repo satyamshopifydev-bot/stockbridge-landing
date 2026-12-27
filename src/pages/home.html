@@ -44,7 +44,7 @@ path: /
 
 {{one-plan}}
 
-<section id="product">
+<section id="product"><span id="features"></span>
   <div class="wrap">
     <h2>It checks before it writes</h2>
     <p class="lead">A sync app writes to every store at once, so one wrong number can spread fast. StockBridge shows you the numbers first, and stops when something looks off.</p>
@@ -123,7 +123,7 @@ path: /
   </div>
 </section>
 
-<section id="setup">
+<section id="setup"><span id="how-it-works"></span>
   <div class="wrap">
     <h2>Live in five steps</h2>
     <p class="lead">Setup takes about 3 minutes. The first four steps only read your stores.</p>
@@ -162,7 +162,7 @@ path: /
   </div>
 </section>
 
-<section id="questions" class="faq">
+<section id="questions" class="faq"><span id="faq"></span>
   <div class="wrap">
     <h2>Questions before you install</h2>
     <div>
@@ -183,10 +183,10 @@ path: /
       <input type="hidden" name="_subject" value="StockBridge Website Contact"><input type="hidden" name="_next" value="https://stockbridgeapp.com/?contact=sent#contact"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
       <label class="trap" aria-hidden="true">Leave this empty<input name="_honey" tabindex="-1" autocomplete="off"></label>
       <p class="wide" id="contact-result" tabindex="-1" hidden><b>Thank you. Your message was sent.</b></p>
-      <label>Your name<input id="c-name" name="name" autocomplete="name" required></label>
-      <label>Email<input id="c-email" name="email" type="email" autocomplete="email" required></label>
-      <label class="wide">Store address<input id="c-store" name="store" placeholder="yourstore.com"></label>
-      <label class="wide">What do you need?<textarea id="c-text" name="message" rows="5" required></textarea></label>
+      <label>Your name<input id="c-name" name="name" autocomplete="name" maxlength="100" required></label>
+      <label>Email<input id="c-email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      <label class="wide">Store address<input id="c-store" name="store" placeholder="yourstore.com" maxlength="200"></label>
+      <label class="wide">What do you need?<textarea id="c-text" name="message" rows="5" maxlength="5000" required></textarea></label>
       <button class="btn big" type="submit">Send message</button>
     </form>
   </div>
