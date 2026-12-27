@@ -195,15 +195,14 @@
 <section id="contact" class="contact">
   <div class="wrap">
     <div><h2>Tell us about your stores</h2><p class="lead">How many stores, how many products, and what doesn't match today. We answer by email.</p><p><a class="link" href="mailto:support@stockbridgeapp.com">support@stockbridgeapp.com</a></p></div>
-    <form action="https://formsubmit.co/support@stockbridgeapp.com" method="post">
-      <input type="hidden" name="_subject" value="StockBridge Website Contact"><input type="hidden" name="_next" value="https://stockbridgeapp.com/?contact=sent#contact"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
+    <form action="/api/contact" method="post" data-contact>
       <label class="trap" aria-hidden="true">Leave this empty<input name="_honey" tabindex="-1" autocomplete="off"></label>
-      <p class="wide" id="contact-result" tabindex="-1" hidden><b>Thank you. Your message was sent.</b></p>
       <label>Your name<input id="c-name" name="name" autocomplete="name" maxlength="100" required></label>
       <label>Email<input id="c-email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
       <label class="wide">Store address<input id="c-store" name="store" placeholder="yourstore.com" maxlength="200"></label>
       <label class="wide">What do you need?<textarea id="c-text" name="message" rows="5" maxlength="5000" required></textarea></label>
       <button class="btn big" type="submit">Send message</button>
+      <p class="wide" id="contact-result" role="status" tabindex="-1"></p>
     </form>
   </div>
 </section>

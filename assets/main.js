@@ -174,5 +174,18 @@ if (find) {
 // A message of spaces only isn't a message.
 $$("#contact [required]").forEach((field) => field.addEventListener("change", () => { field.value = field.value.trim(); }));
 
-// Back from the contact form.
-if (new URLSearchParams(location.search).get("contact") === "sent") { const note = $("#contact-result"); if (note) { note.hidden = false; note.focus(); } }
+// The contact form sends in place (worker/contact.js). Without JavaScript the page comes back with ?contact=sent.
+const contact = $("[data-contact]");
+if (contact) {
+  const note = $("#contact-result"), button = $("button", contact), say = (text) => { note.textContent = text; };
+  const thanks = "Thank you. Your message was sent. We answer by email.";
+  contact.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    button.disabled = true; say("Sending…");
+    const answer = await fetch(contact.action, { method: "POST", body: new FormData(contact), headers: { Accept: "application/json" } }).catch(() => null);
+    button.disabled = false;
+    if (answer?.ok) { contact.reset(); say(thanks); } // what was typed stays when it wasn't sent
+    else say(answer?.status === 429 ? "Too many messages at once. Wait a minute and try again." : "Your message wasn't sent. Try again, or write to support@stockbridgeapp.com.");
+  });
+  if (new URLSearchParams(location.search).get("contact") === "sent") { say(thanks); note.focus(); }
+}

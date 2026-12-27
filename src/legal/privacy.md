@@ -74,9 +74,8 @@ StockBridge uses the following third-party services:
 - **Shopify:** App platform and billing (shopify.com/legal/privacy)
 - **Railway:** Database hosting (railway.app/legal/privacy)
 - **Upstash:** Redis cache (upstash.com/trust/privacy)
-- **Resend:** Transactional email (resend.com/legal/privacy-policy)
+- **Resend:** Transactional email, and the messages of this website's contact form (resend.com/legal/privacy-policy)
 - **Cloudflare:** Hosting of this website (cloudflare.com/privacypolicy)
-- **FormSubmit:** Sends the messages of this website's contact form to our mailbox (formsubmit.co)
 
 ## 7. Cookies
 
