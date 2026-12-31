@@ -47,7 +47,7 @@
 <li><strong>Sync Logs:</strong> History of inventory sync events, including quantities, timestamps, and sync status</li>
 <li><strong>Connection Data:</strong> Which stores are connected to each other for syncing</li>
 <li><strong>Billing Data:</strong> Subscription plan information (processed by Shopify Billing — we do not store payment details)</li>
-<li><strong>Order Data (optional):</strong> Only if you allow StockBridge to read orders, a permission you can decline or remove at any time. For each order we read only the product variant, SKU, quantity, location, sales channel and refund or restock details, with the order ID and dates. We use it only to tell sales and refunds apart from stock that someone changed by hand. We do not store order data; it is read when a stock change is checked and then discarded</li>
+<li><strong>Order Data:</strong> Read only after your store has approved this permission in Shopify. For each order we read only the product variant, SKU, quantity, location, sales channel and refund or restock details, with the order ID and dates. We use it only to tell sales and refunds apart from stock that someone changed by hand. We do not store order data; it is read when a stock change is checked and then discarded</li>
 <li><strong>Stock backups:</strong> Before StockBridge changes the stock of many products, and every night, it saves the stock levels of the products in sync (product name, SKU, location name, quantities)</li>
 <li><strong>Trial and earlier price:</strong> When a store starts a plan, we record the date under a coded form of its address, so that each store has one trial. If the store pays a price that we no longer offer, we record that price too</li>
 <li><strong>Record of privacy requests:</strong> When Shopify sends us a privacy request, we record the store address, the date, the type of request and what we did. It doesn&#39;t contain customer data</li>
@@ -57,7 +57,7 @@
 <h2 id="2-how-we-use-your-information">2. How We Use Your Information</h2>
 <ul>
 <li>Synchronizing inventory quantities across your connected Shopify stores in real-time</li>
-<li>Counting sales and refunds correctly, so they are not mistaken for stock changed by hand (only if you allow order access)</li>
+<li>Counting sales and refunds correctly, so they are not mistaken for stock changed by hand</li>
 <li>Displaying sync analytics, health scores, and activity logs in your dashboard</li>
 <li>Sending email notifications about sync failures, plan limits, and weekly summaries (you can change these in Settings)</li>
 <li>Providing customer support when you contact us</li>

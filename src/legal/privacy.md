@@ -15,7 +15,7 @@ When you install StockBridge, we collect:
 - **Sync Logs:** History of inventory sync events, including quantities, timestamps, and sync status
 - **Connection Data:** Which stores are connected to each other for syncing
 - **Billing Data:** Subscription plan information (processed by Shopify Billing — we do not store payment details)
-- **Order Data (optional):** Only if you allow StockBridge to read orders, a permission you can decline or remove at any time. For each order we read only the product variant, SKU, quantity, location, sales channel and refund or restock details, with the order ID and dates. We use it only to tell sales and refunds apart from stock that someone changed by hand. We do not store order data; it is read when a stock change is checked and then discarded
+- **Order Data:** Read only after your store has approved this permission in Shopify. For each order we read only the product variant, SKU, quantity, location, sales channel and refund or restock details, with the order ID and dates. We use it only to tell sales and refunds apart from stock that someone changed by hand. We do not store order data; it is read when a stock change is checked and then discarded
 - **Stock backups:** Before StockBridge changes the stock of many products, and every night, it saves the stock levels of the products in sync (product name, SKU, location name, quantities)
 - **Trial and earlier price:** When a store starts a plan, we record the date under a coded form of its address, so that each store has one trial. If the store pays a price that we no longer offer, we record that price too
 - **Record of privacy requests:** When Shopify sends us a privacy request, we record the store address, the date, the type of request and what we did. It doesn't contain customer data
@@ -27,7 +27,7 @@ From your store, we do NOT collect: customer names, email addresses, phone numbe
 ## 2. How We Use Your Information
 
 - Synchronizing inventory quantities across your connected Shopify stores in real-time
-- Counting sales and refunds correctly, so they are not mistaken for stock changed by hand (only if you allow order access)
+- Counting sales and refunds correctly, so they are not mistaken for stock changed by hand
 - Displaying sync analytics, health scores, and activity logs in your dashboard
 - Sending email notifications about sync failures, plan limits, and weekly summaries (you can change these in Settings)
 - Providing customer support when you contact us
